@@ -14,6 +14,59 @@ const theme = createTheme({
             fontSize: ".75rem",
         },
     },
+    components: {
+        MuiChartsAxis: {
+            styleOverrides: {
+                root: {
+                    '& .MuiChartsAxis-tickLabel': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsAxis-tickLabel tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsAxis-label': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsAxis-label tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsAxis-line': {
+                        stroke: 'var(--border-default)',
+                    },
+                    '& .MuiChartsAxis-tick': {
+                        stroke: 'var(--border-default)',
+                    },
+                    '& tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                },
+            },
+        },
+        MuiChartsLegend: {
+            styleOverrides: {
+                root: {
+                    '& .MuiChartsLegend-label': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsLegend-label tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                },
+            },
+        },
+        MuiChartsTooltip: {
+            styleOverrides: {
+                root: {
+                    '& .MuiChartsTooltip-table': {
+                        color: 'var(--text-primary)',
+                    },
+                },
+            },
+        },
+    },
 });
 
 export function StatsGridPageTwo({
@@ -51,24 +104,24 @@ export function StatsGridPageTwo({
     return (
         <ThemeProvider theme={theme}>
             <div className="grid grid-rows-5 md:grid-rows-2 grid-cols-1 md:grid-cols-12 gap-4 max-md:py-4 md:p-4 md:h-[78vh] 2xl:h-[80vh] bg-transparent w-full">
-                <div className="max-md:h-[350px] col-span-1 md:col-span-4 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Start Capital vs. Current Capital:</p>
+                <div className="max-md:h-[350px] col-span-1 md:col-span-4 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Start Capital vs. Current Capital:</p>
                     </div>
                     <OdometerConditionalRendering start={start} end={end} />
                 </div>
-                <div className="max-md:h-[350px] col-span-1 md:col-span-4 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Your Returns vs. S&P 500 Returns:</p>
+                <div className="max-md:h-[350px] col-span-1 md:col-span-4 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Your Returns vs. S&P 500 Returns:</p>
                     </div>
                     <div className="flex gap-6 p-2">
                         <div className="flex gap-2 items-center">
                             <div className="w-[12px] h-[12px] bg-customOrange rounded-sm" />
-                            <p>Your returns</p>
+                            <p className="dark:text-text-primary">Your returns</p>
                         </div>
                         <div className="flex gap-2 items-center">
                             <div className="w-[12px] h-[12px] bg-[#E3E0DE] rounded-sm" />
-                            <p>S&P500</p>
+                            <p className="dark:text-text-primary">S&P500</p>
                         </div>
                     </div>
                     <Box
@@ -124,37 +177,37 @@ export function StatsGridPageTwo({
                         />
                     </Box>
                 </div>
-                <div className="max-md:h-[350px] col-span-1 md:col-span-4 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Your Most Popular Trading Instruments:</p>
+                <div className="max-md:h-[350px] col-span-1 md:col-span-4 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Your Most Popular Trading Instruments:</p>
                     </div>
                     <div className="flex gap-6 p-2">
                         <div className="flex gap-2 items-center">
                             <div className="w-[12px] h-[12px] bg-customBlue rounded-sm" />
-                            <p>
+                            <p className="dark:text-text-primary">
                                 {oterData.chartTwo.topTrades[0]?.label ??
                                     "No data"}{" "}
-                                <span className="text-gray-400 text-[0.7rem]">
+                                <span className="text-gray-400 dark:text-text-secondary text-[0.7rem]">
                                     {oterData.chartTwo.topTrades[0]?.value ?? 0}
                                 </span>
                             </p>
                         </div>
                         <div className="flex gap-2 items-center">
                             <div className="w-[12px] h-[12px] bg-customYellow rounded-sm" />
-                            <p>
+                            <p className="dark:text-text-primary">
                                 {oterData.chartTwo.topTrades[1]?.label ??
                                     "No data"}{" "}
-                                <span className="text-gray-400 text-[0.7rem]">
+                                <span className="text-gray-400 dark:text-text-secondary text-[0.7rem]">
                                     {oterData.chartTwo.topTrades[1]?.value ?? 0}
                                 </span>
                             </p>
                         </div>
                         <div className="flex gap-2 items-center">
                             <div className="w-[12px] h-[12px] bg-customOrange rounded-sm" />
-                            <p>
+                            <p className="dark:text-text-primary">
                                 {oterData.chartTwo.topTrades[2]?.label ??
                                     "No data"}{" "}
-                                <span className="text-gray-400 text-[0.7rem]">
+                                <span className="text-gray-400 dark:text-text-secondary text-[0.7rem]">
                                     {oterData.chartTwo.topTrades[2]?.value ?? 0}
                                 </span>
                             </p>
@@ -219,9 +272,9 @@ export function StatsGridPageTwo({
                     </Box>
                 </div>
 
-                <div className="max-md:h-[350px] col-span-1 md:col-span-5 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start relative shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Days with the Biggest Gains</p>
+                <div className="max-md:h-[350px] col-span-1 md:col-span-5 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start relative shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Days with the Biggest Gains</p>
                     </div>
                     <Box
                         sx={{
@@ -262,14 +315,14 @@ export function StatsGridPageTwo({
                         />
                     </Box>
                 </div>
-                <div className="max-md:h-[350px] col-span-1 md:col-span-7 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Trading Volume by Day of the Week:</p>
+                <div className="max-md:h-[350px] col-span-1 md:col-span-7 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Trading Volume by Day of the Week:</p>
                     </div>
                     <div className="flex gap-6 p-2">
                         <div className="flex gap-2 items-center">
                             <div className="w-[12px] h-[12px] bg-customBlue rounded-sm" />
-                            <p>
+                            <p className="dark:text-text-primary">
                                 {oterData.chartFour.length !== 0
                                     ? oterData.chartFour[0].label
                                     : "No data"}
@@ -277,7 +330,7 @@ export function StatsGridPageTwo({
                         </div>
                         <div className="flex gap-2 items-center">
                             <div className="w-[12px] h-[12px] bg-customYellow rounded-sm" />
-                            <p>
+                            <p className="dark:text-text-primary">
                                 {oterData.chartFour.length !== 0
                                     ? oterData.chartFour[1].label
                                     : "No data"}
@@ -285,7 +338,7 @@ export function StatsGridPageTwo({
                         </div>
                         <div className="flex gap-2 items-center">
                             <div className="w-[12px] h-[12px] bg-customOrange rounded-sm" />
-                            <p>
+                            <p className="dark:text-text-primary">
                                 {oterData.chartFour.length !== 0
                                     ? oterData.chartFour[2].label
                                     : "No data"}
@@ -342,24 +395,30 @@ function OdometerConditionalRendering({
     end: string | undefined;
 }) {
     if (start !== undefined && end !== undefined) {
+        const startNum = Number(start);
+        const endNum = Number(end);
+
+        // Validate numbers and calculate percentage safely
+        let percentageChange = 0;
+        if (!isNaN(startNum) && !isNaN(endNum) && isFinite(startNum) && isFinite(endNum) && startNum !== 0) {
+            percentageChange = ((endNum - startNum) * 100) / startNum;
+        }
+
         return (
             <div className="flex-1 flex flex-col gap-6 items-center justify-center">
-                <p className="text-gray-400">Current capital</p>
+                <p className="text-gray-400 dark:text-text-secondary">Current capital</p>
                 <Odometer
-                    start={Number(start)}
-                    end={Number(end)}
+                    start={isNaN(startNum) ? 0 : startNum}
+                    end={isNaN(endNum) ? 0 : endNum}
                     width={30}
                     height={50}
                     labelText="$"
                     labelSize={40}
                 />
-                <div className="bg-[#ECF4E7] text-buy px-3 py-[2px] rounded-md flex gap-1 items-center">
+                <div className="bg-[#ECF4E7] dark:bg-bg-elevated text-buy px-3 py-[2px] rounded-md flex gap-1 items-center">
                     <ArrowUp size={18} />
                     <p>
-                        {(
-                            ((Number(end) - Number(start)) * 100) /
-                            Number(start)
-                        ).toFixed(1)}
+                        {percentageChange.toFixed(1)}
                         %
                     </p>
                 </div>
@@ -368,8 +427,8 @@ function OdometerConditionalRendering({
     } else if (start !== undefined && end === undefined) {
         return (
             <div className="flex-1 flex flex-col gap-1 justify-center items-center">
-                <p className="text-gray-400">Current capital</p>
-                <span className="text-[50px]">{start}</span>
+                <p className="text-gray-400 dark:text-text-secondary">Current capital</p>
+                <span className="text-[50px] dark:text-text-primary">{start}</span>
             </div>
         );
     } else {

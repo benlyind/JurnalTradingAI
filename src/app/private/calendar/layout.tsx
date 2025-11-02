@@ -135,7 +135,7 @@ export default function CalendarLayout({ children }: { children: ReactNode }) {
     return (
         <div className="flex flex-col h-full">
             <div
-                className={`px-3 md:px-6 flex items-center justify-between py-4 md:py-2 border-b border-zinc-200 ${calendarView === "Month" ? "max-md:flex-col" : ""
+                className={`px-3 md:px-6 flex items-center justify-between py-4 md:py-2 border-b border-zinc-200 dark:border-border ${calendarView === "Month" ? "max-md:flex-col" : ""
                     }  gap-4`}>
                 <div className="flex items-center justify-between max-md:w-full gap-4 md:gap-5">
                     <div
@@ -185,21 +185,21 @@ export default function CalendarLayout({ children }: { children: ReactNode }) {
                     </div>
                     <div>
                         {calendarView === "Month" ? (
-                            <p className="text-center md:text-start">{`${months[month ?? currentMonth]
+                            <p className="text-center md:text-start dark:text-text-primary">{`${months[month ?? currentMonth]
                                 } ${year ?? currentYear}`}</p>
                         ) : (
-                            <p>{yearView ?? currentYear}</p>
+                            <p className="dark:text-text-primary">{yearView ?? currentYear}</p>
                         )}
                     </div>
                 </div>
                 <div className="flex max-md:justify-between max-md:w-full md:gap-5 items-center">
-                    <div className="md:ml-2 md:px-3 py-1 border border-zinc-200 rounded-full bg-zinc-100">
+                    <div className="md:ml-2 md:px-3 py-1 border border-zinc-200 dark:border-border rounded-full bg-zinc-100 dark:bg-bg-tertiary">
                         {calendarView === "Month"
                             ? monthViewTotal && (
-                                <p>Total capital change: {monthViewTotal}</p>
+                                <p className="dark:text-text-primary">Total capital change: {monthViewTotal}</p>
                             )
                             : yearViewTotal && (
-                                <p>Total capital change: {yearViewTotal}</p>
+                                <p className="dark:text-text-primary">Total capital change: {yearViewTotal}</p>
                             )}
                     </div>
                     <Select

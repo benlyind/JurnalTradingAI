@@ -43,11 +43,11 @@ export default function StrategyCard({
             onValueChange={(value) => setIsOpen(value === "item-1")}
         >
             <AccordionItem value="item-1">
-                <div className="flex items-center justify-between py-3 px-4 rounded-lg bg-[rgb(245,245,245)] ">
+                <div className="flex items-center justify-between py-3 px-4 rounded-lg bg-[rgb(245,245,245)] dark:bg-bg-tertiary">
                     <AccordionTrigger>
                         <div className="flex gap-4 items-center">
-                            <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
-                            <span>{strategy.strategyName}</span>
+                            <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 dark:text-text-primary" />
+                            <span className="dark:text-text-primary">{strategy.strategyName}</span>
                         </div>
                     </AccordionTrigger>
                     <div className="flex gap-6 items-center mr-4">

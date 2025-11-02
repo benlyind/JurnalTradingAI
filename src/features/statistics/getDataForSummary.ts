@@ -42,7 +42,13 @@ export function getDataForSummaryChartGridPageOne(
     const resultArray: { date: Date; capital: number }[] = [];
 
     for (const dayKey of sortedKeys) {
-        runningCapital += dailyResultsMap[dayKey];
+        const dailyResult = dailyResultsMap[dayKey] || 0;
+        runningCapital += dailyResult;
+
+        // Ensure capital is always a valid number
+        if (isNaN(runningCapital) || !isFinite(runningCapital)) {
+            runningCapital = 0;
+        }
 
         // Construct a new Date from the dayKey (in "YYYY-MM-DD" format)
         // We add "T00:00:00" to avoid time-zone offset issues.

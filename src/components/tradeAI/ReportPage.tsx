@@ -66,7 +66,7 @@ export default function ReportPage({
                                 : "tradeAI"
                         }`}
                         className="relative group hidden md:inline-block cursor-pointer">
-                        <div className="flex items-center gap-2 mb-2 text-[#3D3929]">
+                        <div className="flex items-center gap-2 mb-2 text-[#3D3929] dark:text-text-primary">
                             <ArrowUpLeft size={16} />
                             {goBackButton}
                         </div>
@@ -79,7 +79,7 @@ export default function ReportPage({
                             onValueChange={(value: Category) =>
                                 setSelectCategory(value)
                             }>
-                            <SelectTrigger className="w-[180px] hover:bg-[#f1efe8] rounded-lg duration-300 text-zinc-500">
+                            <SelectTrigger className="w-[180px] hover:bg-[#f1efe8] dark:hover:bg-bg-elevated rounded-lg duration-300 text-zinc-500 dark:text-text-primary">
                                 <SelectValue placeholder="Choose category" />
                             </SelectTrigger>
                             <SelectContent>
@@ -102,7 +102,7 @@ export default function ReportPage({
                             Save report
                         </CustomButton>
                         <HoverCard>
-                            <HoverCardTrigger className="cursor-pointer duration-100 text-[.9rem] flex gap-1 items-center">
+                            <HoverCardTrigger className="cursor-pointer duration-100 text-sm flex gap-1 items-center dark:text-text-primary">
                                 <div className="p-2 flex items-center gap-2 cursor-pointer relative">
                                     <Coins className="text-[#da7756]" />
                                     {tokens}{" "}
@@ -113,17 +113,17 @@ export default function ReportPage({
                                             "Tokens"
                                         )}
                                     </span>
-                                    <div className="absolute border border-gray-500 w-[14px] h-[14px] text-[.6rem] rounded-full hidden md:flex items-center justify-center top-1 -right-2">
+                                    <div className="absolute border border-gray-500 dark:border-border w-[14px] h-[14px] text-[.6rem] rounded-full hidden md:flex items-center justify-center top-1 -right-2">
                                         i
                                     </div>
                                 </div>
                             </HoverCardTrigger>
                             <HoverCardContent className="">
-                                <div className="border-b border-gray-300 flex justify-between items-center py-3">
+                                <div className="border-b border-gray-300 dark:border-border flex justify-between items-center py-3">
                                     <p>Report</p>
                                     <p>1 token</p>
                                 </div>
-                                <div className="border-b border-gray-300 flex justify-between items-center py-3">
+                                <div className="border-b border-gray-300 dark:border-border flex justify-between items-center py-3">
                                     <p>Follow up question</p>
                                     <p>2 tokens</p>
                                 </div>

@@ -77,6 +77,8 @@ export default function AddCapitalDialog() {
                             </span>
                         )}
                         <Input
+                            type="number"
+                            step="any"
                             id="capital"
                             value={capital}
                             {...register("capital")}

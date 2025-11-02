@@ -11,8 +11,35 @@ export default {
 	theme: {
 		extend: {
 			colors: {
-				background: 'var(--background)',
-				foreground: 'var(--foreground)',
+				// New Dark Theme Colors
+				'bg-primary': 'var(--bg-primary)',
+				'bg-secondary': 'var(--bg-secondary)',
+				'bg-tertiary': 'var(--bg-tertiary)',
+				'bg-elevated': 'var(--bg-elevated)',
+
+				'accent-primary': {
+					DEFAULT: 'var(--accent-primary)',
+					dark: 'var(--accent-primary-dark)',
+					light: 'var(--accent-primary-light)',
+				},
+				'accent-secondary': 'var(--accent-secondary)',
+
+				'text-primary': 'var(--text-primary)',
+				'text-secondary': 'var(--text-secondary)',
+				'text-muted': 'var(--text-muted)',
+				'text-inverse': 'var(--text-inverse)',
+				'text-white': 'var(--text-white)',
+
+				success: 'var(--success)',
+				error: 'var(--error)',
+				warning: 'var(--warning)',
+
+				border: 'var(--border-default)',
+				'border-subtle': 'var(--border-subtle)',
+
+				// Backwards Compatibility
+				background: 'var(--bg-primary)',
+				foreground: 'var(--text-primary)',
 				primary: 'var(--primary)',
 				darkPrimary: 'var(--darkPrimary)',
 				secondary: 'var(--secondary)',
@@ -27,7 +54,7 @@ export default {
 				sellLight: 'var(--sellLight)',
 				customBlue: 'var(--customBlue)',
 				customOrange: 'var(--customOrange)',
-				customYellow: 'var(--customYellow)'
+				customYellow: 'var(--customYellow)',
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

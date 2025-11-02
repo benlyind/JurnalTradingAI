@@ -297,10 +297,10 @@ export default function AddStrategyDialog({
                 <DialogTrigger>
                     {
                         strategyNameEditing ? (
-                            <div className="p-1 rounded-md md:hover:bg-neutral-200">
+                            <div className="p-1 rounded-md md:hover:bg-neutral-200 dark:md:hover:bg-bg-elevated dark:text-text-primary">
                                 <Pencil size={18} />
                             </div>) : (
-                            <div className="flex gap-2 items-center text-sm border border-zinc-200 md:hover:text-zinc-900 md:hover:bg-zinc-100 px-3 py-2 rounded-md shadow-sm">
+                            <div className="flex gap-2 items-center text-sm border border-zinc-200 dark:border-border md:hover:text-zinc-900 dark:md:hover:text-text-primary md:hover:bg-zinc-100 dark:md:hover:bg-bg-elevated px-3 py-2 rounded-md shadow-sm dark:text-text-primary">
                                 <Plus size={16} />
                                 New Strategy
                             </div>)
@@ -342,7 +342,7 @@ export default function AddStrategyDialog({
                                 value="open"
                                 className="flex flex-col gap-2 mb-4">
                                 <div className="flex items-center justify-between">
-                                    <h1 className="py-4 text-neutral-500">
+                                    <h1 className="py-4 text-neutral-500 dark:text-text-secondary">
                                         Open position rules:
                                     </h1>
                                     <div
@@ -405,7 +405,7 @@ export default function AddStrategyDialog({
                                 value="close"
                                 className="flex flex-col gap-2 mb-4">
                                 <div className="flex items-center justify-between">
-                                    <h1 className="py-4 text-neutral-500">
+                                    <h1 className="py-4 text-neutral-500 dark:text-text-secondary">
                                         Close position rules:
                                     </h1>
                                     <div

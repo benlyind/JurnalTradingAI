@@ -18,7 +18,13 @@ export async function createNewTradeRecord(
         return { error: true };
     }
 
-    await db.insert(TradeTable).values({ ...data, userId, id });
+    try {
+        await db.insert(TradeTable).values({ ...data, userId, id });
+    } catch (err) {
+        console.error("[createNewTradeRecord] Database error:", err);
+        return { error: true };
+    }
+    return { error: false };
 }
 
 export async function getAllTradeRecords(): Promise<Trades[]> {
@@ -66,10 +72,10 @@ export async function updateTradeRecord(
             .set({ ...data })
             .where(eq(TradeTable.id, tradeId));
     } catch (err) {
-        console.log(err);
+        console.error("[updateTradeRecord] Database error:", err);
         return { error: true };
     }
-    return;
+    return { error: false };
 }
 
 export async function deleteTradeRecord(

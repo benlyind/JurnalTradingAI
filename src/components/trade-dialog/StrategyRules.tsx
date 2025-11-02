@@ -38,7 +38,7 @@ export const StrategyRules = ({
             {/* Open Position Rules */}
             {strategy.openPositionRules.length > 0 && (
                 <div className="space-y-2">
-                    <h3 className="font-semibold text-sm">
+                    <h3 className="font-semibold text-sm dark:text-text-primary">
                         Open Position Rules
                     </h3>
                     <Table>
@@ -78,7 +78,7 @@ export const StrategyRules = ({
             {/* Close Position Rules */}
             {strategy.closePositionRules.length > 0 && (
                 <div className="space-y-2">
-                    <h3 className="font-semibold text-sm">
+                    <h3 className="font-semibold text-sm dark:text-text-primary">
                         Close Position Rules
                     </h3>
                     <Table>

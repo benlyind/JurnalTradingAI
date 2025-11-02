@@ -34,7 +34,7 @@ export default function StrategyPageClientSideRenderig({
                     <StrategyCard key={strategy.id} strategy={strategy} hideAll={hideAll} />
                 ))
             ) : (
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-500">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-500 dark:text-text-secondary">
                     {searchQuery ?
                         `No strategies found matching "${searchQuery}"` :
                         "No strategies found. Create your first strategy!"

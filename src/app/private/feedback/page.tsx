@@ -40,7 +40,7 @@ export default function FeedbackPage() {
             ))}
             <h1 className="text-6xl font-bold">Feedback</h1>
 
-            <div className="relative backdrop-blur-2xl rounded-2xl border border-gray-200 shadow-sm w-full max-w-3xl overflow-hidden min-h-[120px] flex justify-between flex-col ">
+            <div className="relative backdrop-blur-2xl rounded-2xl border border-gray-200 dark:border-border shadow-sm w-full max-w-3xl overflow-hidden min-h-[120px] flex justify-between flex-col ">
                 <AutoResizeTextarea
                     value={feedbackInput}
                     placeholder="Write your feedback here..."

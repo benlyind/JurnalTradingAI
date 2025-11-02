@@ -35,11 +35,11 @@ export const ReportCard = ({
                         return (
                             <div key={index} className="mb-8 flex justify-end">
                                 <div className="flex flex-col gap-6 max-w-full md:max-w-[66%]">
-                                    <div className="flex gap-2 bg-neutral-200 rounded-full py-3 px-6 items-end">
+                                    <div className="flex gap-2 bg-neutral-200 dark:bg-bg-tertiary rounded-full py-3 px-6 items-end">
                                         {item.content.map((text, i) => (
                                             <p
                                                 key={i}
-                                                className="text-zinc-600 text-[.9rem]">
+                                                className="text-zinc-600 dark:text-text-primary text-sm">
                                                 {text}
                                             </p>
                                         ))}
@@ -60,7 +60,7 @@ export const ReportCard = ({
                                 // everything else just shows up
                                 <>
                                     {item.content.map((text, i) => (
-                                        <h1 key={i} className="mb-2">
+                                        <h1 key={i} className="mb-2 dark:text-text-primary">
                                             {text}
                                         </h1>
                                     ))}

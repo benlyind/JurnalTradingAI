@@ -23,6 +23,14 @@ import {
 import { setIsDialogOpen } from "@/redux/slices/calendarSlice";
 import { Trades } from "@/types";
 
+// Helper function to get current time in HH:MM format
+const getCurrentTime = (): string => {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    return `${hours}:${minutes}`;
+};
+
 interface UseTradeFormProps {
     editMode?: boolean;
     existingTrade?: Trades;
@@ -50,8 +58,8 @@ export const useTradeForm = ({ editMode = false, existingTrade, day, onRequestCl
             positionType: existingTrade.positionType || "buy",
             openDate: existingTrade.openDate,
             openTime: existingTrade.openTime || "12:30",
-            closeDate: existingTrade.closeDate || "",
-            closeTime: existingTrade.closeTime || "",
+            closeDate: existingTrade.closeDate || (existingTrade.isActiveTrade ? new Date().toISOString() : ""),
+            closeTime: existingTrade.closeTime || (existingTrade.isActiveTrade ? getCurrentTime() : ""),
             isActiveTrade: existingTrade.isActiveTrade ?? true,
             deposit: existingTrade.deposit || "",
             instrumentName: existingTrade.instrumentName || "",
@@ -70,8 +78,8 @@ export const useTradeForm = ({ editMode = false, existingTrade, day, onRequestCl
             rating: existingTrade.rating || 0,
         } : {
             positionType: "buy",
-            openDate: undefined,
-            openTime: "12:30",
+            openDate: day ? day.toDate().toISOString() : new Date().toISOString(),
+            openTime: getCurrentTime(),
             closeDate: "",
             closeTime: "",
             isActiveTrade: true,
@@ -148,11 +156,11 @@ export const useTradeForm = ({ editMode = false, existingTrade, day, onRequestCl
     const onSubmit = async (tradeData: z.infer<typeof newTradeFormSchema>) => {
         setSubmittingTrade(true);
 
-        // Normalize close fields: if closeDate provided but closeTime missing, default to 12:30
+        // Normalize close fields: if closeDate provided but closeTime missing, default to current time
         const hasCloseDate = Boolean(tradeData.closeDate && tradeData.closeDate.trim() !== "");
         const baseData = { ...tradeData };
         if (hasCloseDate && (!baseData.closeTime || baseData.closeTime.trim() === "")) {
-            baseData.closeTime = "12:30";
+            baseData.closeTime = getCurrentTime();
         }
 
         // Require result if closeDate is provided
@@ -174,7 +182,9 @@ export const useTradeForm = ({ editMode = false, existingTrade, day, onRequestCl
         try {
             let result;
             if (editMode && existingTrade) {
-                result = await updateTradeRecord(updatedTradeData, existingTrade.id);
+                // Remove strategyName before sending to server (not a database column)
+                const { strategyName, ...tradeDataWithoutStrategyName } = updatedTradeData;
+                result = await updateTradeRecord(tradeDataWithoutStrategyName, existingTrade.id);
 
                 if (result?.error) {
                     toast.error("There was an error updating your trade!");
@@ -224,7 +234,9 @@ export const useTradeForm = ({ editMode = false, existingTrade, day, onRequestCl
                 toast.success("Trade updated successfully!");
             } else {
                 const customId = uuidv4();
-                result = await createNewTradeRecord(updatedTradeData, customId);
+                // Remove strategyName before sending to server (not a database column)
+                const { strategyName, ...tradeDataWithoutStrategyName } = updatedTradeData;
+                result = await createNewTradeRecord(tradeDataWithoutStrategyName, customId);
 
                 if (result?.error) {
                     toast.error("There was an error saving your trade!");
@@ -290,10 +302,16 @@ export const useTradeForm = ({ editMode = false, existingTrade, day, onRequestCl
 
     // Effects
     useEffect(() => {
-        if (day && !editMode) {
-            const convertedDate = day.toDate().toISOString();
-            form.setValue("openDate", convertedDate);
-            setOpenDate(day.toDate());
+        if (!editMode) {
+            if (day) {
+                const convertedDate = day.toDate().toISOString();
+                form.setValue("openDate", convertedDate);
+                setOpenDate(day.toDate());
+            } else {
+                // Initialize openDate state to today when no day prop
+                const today = new Date();
+                setOpenDate(today);
+            }
         }
         if (trades) {
             setSymbolLabels([

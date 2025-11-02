@@ -42,7 +42,7 @@ export default function YearView() {
                                     : "bg-sellWithOpacity"
                                 : ""
                         } ${
-                            isMonthSummaryAvailable ? "border border-white" : ""
+                            isMonthSummaryAvailable ? "border border-white dark:border-border" : ""
                         }`}>
                         {isMonthSummaryAvailable ? (
                             <div className="flex items-center justify-between mb-2 px-3">
@@ -63,17 +63,17 @@ export default function YearView() {
                                         )}
                                     </p>
                                 </div>
-                                <div className="font-bold">
+                                <div className="font-bold dark:text-text-primary">
                                     {monthName} {currentYear}
                                 </div>
                             </div>
                         ) : (
-                            <div className="font-bold mb-2 text-end">
+                            <div className="font-bold mb-2 text-end dark:text-text-primary">
                                 {monthName} {currentYear}
                             </div>
                         )}
 
-                        <div className="grid grid-cols-7 text-center font-semibold border-b border-gray-300 pb-1 mb-1 text-sm">
+                        <div className="grid grid-cols-7 text-center font-semibold border-b border-gray-300 dark:border-border pb-1 mb-1 text-sm dark:text-text-primary">
                             {weekdayLabels.map((dow) => (
                                 <div key={dow}>{dow}</div>
                             ))}
@@ -92,7 +92,7 @@ export default function YearView() {
                                     return (
                                         <div
                                             key={dayIndex}
-                                            className={`flex-center p-1 text-sm ${
+                                            className={`flex-center p-1 text-sm dark:text-text-primary ${
                                                 isToday
                                                     ? "w-8 h-8 rounded-full bg-[var(--customBlue)] place-self-center"
                                                     : ""

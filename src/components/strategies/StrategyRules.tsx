@@ -23,7 +23,7 @@ export default function StrategyRules({ strategy }: StrategyRulesProps) {
     return (
         <div className="flex flex-col md:flex-row w-full px-2">
             <div className="flex-1">
-                <h1 className="py-4 text-neutral-500">
+                <h1 className="py-4 text-neutral-500 dark:text-text-secondary">
                     Open position rules:
                 </h1>
                 <Table>
@@ -58,7 +58,7 @@ export default function StrategyRules({ strategy }: StrategyRulesProps) {
                 </Table>
             </div>
             <div className="flex-1">
-                <h1 className="py-4 text-neutral-500">
+                <h1 className="py-4 text-neutral-500 dark:text-text-secondary">
                     Close position rules:
                 </h1>
                 <Table>

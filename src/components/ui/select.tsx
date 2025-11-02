@@ -19,7 +19,7 @@ const SelectTrigger = React.forwardRef<
     <SelectPrimitive.Trigger
         ref={ref}
         className={cn(
-            "flex border border-zinc-200 bg-white shadow-sm hover:bg-zinc-100 hover:text-zinc-900 rounded-md h-9 w-full items-center justify-between whitespace-nowrap bg-transparent px-2 md:px-3 py-2 text-sm ring-offset-white placeholder:text-zinc-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 dark:border-zinc-800 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus:ring-zinc-300",
+            "flex border border-zinc-200 bg-white shadow-sm transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-bg-elevated dark:hover:text-text-primary rounded-md h-9 w-full items-center justify-between whitespace-nowrap bg-transparent px-2 md:px-3 py-2 text-sm ring-offset-white placeholder:text-zinc-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 dark:border-zinc-800 dark:bg-bg-tertiary dark:text-text-primary dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus:ring-zinc-300",
             className
         )}
         {...props}>
@@ -113,7 +113,7 @@ const SelectItem = React.forwardRef<
     <SelectPrimitive.Item
         ref={ref}
         className={cn(
-            "relative flex w-full cursor-default select-none items-center rounded-sm py-2 pl-3 pr-8 text-zinc-500 outline-none focus:bg-zinc-100 focus:text-zinc-700 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-zinc-800 dark:focus:text-zinc-50",
+            "relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 pl-3 pr-8 text-zinc-500 dark:text-text-primary outline-none transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus:bg-zinc-100 focus:text-zinc-700 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:hover:bg-bg-elevated dark:hover:text-text-primary dark:focus:bg-bg-elevated dark:focus:text-text-primary",
             className
         )}
         {...props}>

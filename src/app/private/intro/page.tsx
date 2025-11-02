@@ -67,7 +67,7 @@ export default function Page() {
     }, [isFirst, isLast, total]);
 
     return (
-        <div className="mx-auto flex h-full w-full flex-col p-12 absolute top-0 left-0 right-0 bottom-0 bg-white z-[9999]">
+        <div className="mx-auto flex h-full w-full flex-col p-12 absolute top-0 left-0 right-0 bottom-0 bg-white dark:bg-bg-primary z-[9999]">
             <main className="flex-1" aria-live="polite">
                 <h2 className="mb-2 text-xl font-medium">{STEPS[step].title}</h2>
                 <p className="text-tertiary text-sm">{STEPS[step].body}</p>

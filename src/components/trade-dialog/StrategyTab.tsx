@@ -50,7 +50,7 @@ export const StrategyTab = ({
                         Strategy (optional):
                     </Label>
                     {strategies.length === 0 ? (
-                        <div className="rounded-md border border-dashed border-zinc-300 p-3 text-sm text-zinc-600">
+                        <div className="rounded-md border border-dashed border-zinc-300 dark:border-border p-3 text-sm text-zinc-600 dark:text-text-secondary">
                             You don&quot;t have any strategies yet.
                         </div>
                     ) : (

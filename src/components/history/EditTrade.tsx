@@ -23,8 +23,8 @@ export default function EditTrade({ trade }: EditTradeProps) {
     return (
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-                <button className="p-2 md:hover:text-zinc-900 md:hover:bg-zinc-200 rounded-md transition-colors">
-                    <MdEdit className="w-4 h-4 text-gray-600 hover:text-gray-800" />
+                <button className="p-2 md:hover:text-zinc-900 dark:md:hover:text-text-primary md:hover:bg-zinc-200 dark:md:hover:bg-bg-elevated rounded-md transition-colors">
+                    <MdEdit className="w-4 h-4 text-gray-600 dark:text-text-secondary hover:text-gray-800 dark:hover:text-text-primary" />
                 </button>
             </SheetTrigger>
             <SheetContent className="">

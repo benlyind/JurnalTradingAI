@@ -19,7 +19,7 @@ export default async function Page() {
                 {!tokens.success ? (
                     <HoverCard>
                         <HoverCardTrigger className="cursor-pointer duration-100 text-[.9rem] flex gap-1 items-center">
-                            <div className="rounded-lg border border-gray-200 p-2 flex items-center gap-2 cursor-pointer">
+                            <div className="rounded-lg border border-gray-200 dark:border-border p-2 flex items-center gap-2 cursor-pointer">
                                 No tokens
                             </div>
                         </HoverCardTrigger>

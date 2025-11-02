@@ -42,13 +42,13 @@ export default function SearchStrategy() {
                 placeholder="Search strategies..."
                 value={searchQuery}
                 onChange={handleSearchChange}
-                className="w-full rounded-md border border-gray-300 bg-white py-2 pl-4 pr-14 text-sm shadow-sm focus:outline-none"
+                className="w-full rounded-md border border-gray-300 dark:border-border bg-white dark:bg-bg-tertiary py-2 pl-4 pr-14 text-sm dark:text-text-primary dark:placeholder:text-text-secondary shadow-sm focus:outline-none"
             />
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5 text-xs text-gray-500">
-                <kbd className="rounded border border-gray-300 px-1.5 py-0.5">
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5 text-xs text-gray-500 dark:text-text-secondary">
+                <kbd className="rounded border border-gray-300 dark:border-border bg-white dark:bg-bg-elevated px-1.5 py-0.5 dark:text-text-primary">
                     ⌘
                 </kbd>
-                <kbd className="rounded border border-gray-300 px-1.5 py-0.5">
+                <kbd className="rounded border border-gray-300 dark:border-border bg-white dark:bg-bg-elevated px-1.5 py-0.5 dark:text-text-primary">
                     K
                 </kbd>
             </div>

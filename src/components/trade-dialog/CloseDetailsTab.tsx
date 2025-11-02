@@ -13,6 +13,7 @@ import { Button } from "../ui/button";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import { StarRating } from "../calendar/StarRating";
+import { useAutoCalcCloseFields } from "./hooks/useAutoCalcCloseFields";
 
 interface CloseDetailsTabProps {
     form: UseFormReturn<z.infer<typeof newTradeFormSchema>>;
@@ -28,6 +29,10 @@ export const CloseDetailsTab = ({
     setCloseDate,
 }: CloseDetailsTabProps) => {
     const { register, control, formState: { errors }, setValue } = form;
+
+    // Auto-calculate P&L when sellPrice is entered
+    useAutoCalcCloseFields(form);
+
     // Live values while typing
     const depositValue = form.watch("deposit");
     const resultValue = form.watch("result");
@@ -72,7 +77,7 @@ export const CloseDetailsTab = ({
                                         {closeDate ? (
                                             format(closeDate, "dd MMM yyyy")
                                         ) : (
-                                            <span>Pick a date</span>
+                                            <span className="dark:text-text-secondary">Pick a date</span>
                                         )}
                                     </Button>
                                 </PopoverTrigger>
@@ -113,7 +118,7 @@ export const CloseDetailsTab = ({
                         <Label htmlFor="close-time" className="mb-1">
                             Close time:
                         </Label>
-                        <span className="text-[.75rem] text-black/50">
+                        <span className="text-[.75rem] text-neutral-500 dark:text-text-secondary">
                             (default time)
                         </span>
                     </div>
@@ -121,7 +126,7 @@ export const CloseDetailsTab = ({
                     <Input
                         type="time"
                         id="close-time"
-                        className="w-full max-md:text-[.75rem]"
+                        className="w-full"
                         {...register("closeTime")}
                     />
                 </div>
@@ -139,7 +144,7 @@ export const CloseDetailsTab = ({
                                 {errors.sellPrice.message}
                             </span>
                         ) : (
-                            <span className="mb-1 text-[.75rem] text-black/50">
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                                 (Only num.)
                             </span>
                         )}
@@ -162,13 +167,14 @@ export const CloseDetailsTab = ({
                                 {errors.quantitySold.message}
                             </span>
                         ) : (
-                            <span className="mb-1 text-[.75rem] text-black/50">
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                                 (coming soon)
                             </span>
                         )}
                     </div>
                     <Input
                         type="number"
+                        step="any"
                         id="quantitySold"
                         className="w-full max-md:text-[.75rem]"
                         disabled
@@ -190,7 +196,7 @@ export const CloseDetailsTab = ({
                             {errors.result.message}
                         </span>
                     ) : (
-                        <span className="mb-1 text-[.75rem] text-black/50">
+                        <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                             (Positive for profit, negative for loss)
                         </span>
                     )}
@@ -224,7 +230,7 @@ export const CloseDetailsTab = ({
             <div className="mb-2 flex flex-col gap-2">
                 <Label htmlFor="rating" className="mb-1">
                     Rate your trade: {" "}
-                    <span className="ml-2 text-[.75rem] text-black/50">
+                    <span className="ml-2 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                         (default 0)
                     </span>
                 </Label>

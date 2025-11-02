@@ -46,19 +46,19 @@ export default function AIReportControls() {
         <div className="flex gap-8 md:gap-12">
             <div onClick={handleNavigate} className="cursor-pointer">
                 <div className="relative group inline-block">
-                    <div className="flex gap-2 mb-2 text-[#3D3929]">
+                    <div className="flex gap-2 mb-2 text-white font-semibold drop-shadow-md">
                         Get report <MoveUpRight className="w-[1rem]" />
                     </div>
-                    <span className="absolute left-0 bottom-0 block h-[0.3px] w-0 bg-emerald-400 transition-all duration-300 group-hover:w-full" />
+                    <span className="absolute left-0 bottom-0 block h-[0.5px] w-0 bg-emerald-400 transition-all duration-300 group-hover:w-full shadow-lg" />
                 </div>
             </div>
 
             <Link href="/private/reports-history" className="cursor-pointer">
                 <div className="relative group inline-block">
-                    <div className="flex gap-2 mb-2 text-[#3D3929]">
+                    <div className="flex gap-2 mb-2 text-white font-semibold drop-shadow-md">
                         Report Archive <MoveUpRight className="w-[1rem]" />
                     </div>
-                    <span className="absolute left-0 bottom-0 block h-[0.3px] w-0 bg-emerald-400 transition-all duration-300 group-hover:w-full" />
+                    <span className="absolute left-0 bottom-0 block h-[0.5px] w-0 bg-emerald-400 transition-all duration-300 group-hover:w-full shadow-lg" />
                 </div>
             </Link>
         </div>

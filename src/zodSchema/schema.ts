@@ -17,14 +17,14 @@ export const newTradeFormSchema = z.object({
     deposit: z
         .string()
         .min(1, { message: "Deposit is required." })
-        .regex(/^[0-9]+$/, { message: "Only positive numbers are allowed." }),
+        .regex(/^[0-9]+(\.[0-9]+)?$/, { message: "Only positive numbers are allowed." }),
 
     result: z
         .string()
         .optional()
         .refine((val) => {
             if (!val || val === "") return true; // Allow empty for optional field
-            return /^-?[0-9]+$/.test(val);
+            return /^-?[0-9]+(\.[0-9]+)?$/.test(val);
         }, {
             message: "Only numbers are allowed.",
         }),
@@ -80,7 +80,6 @@ export const newTradeFormSchema = z.object({
             message: "Enter a valid number.",
         }),
 
-    strategyName: z.string().optional(),
     strategyId: z.string().optional().nullable(),
     appliedOpenRules: z.array(ruleSchema).optional().default([]),
     appliedCloseRules: z.array(ruleSchema).optional().default([]),
@@ -95,5 +94,5 @@ export const addCapitalFormSchema = z.object({
     capital: z
         .string()
         .min(1, { message: "Deposit is required." })
-        .regex(/^[0-9]+$/, { message: "Only positive numbers are allowed." }),
+        .regex(/^[0-9]+(\.[0-9]+)?$/, { message: "Only positive numbers are allowed." }),
 });

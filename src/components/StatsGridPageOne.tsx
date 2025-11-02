@@ -47,6 +47,59 @@ const theme = createTheme({
             fontSize: ".75rem",
         },
     },
+    components: {
+        MuiChartsAxis: {
+            styleOverrides: {
+                root: {
+                    '& .MuiChartsAxis-tickLabel': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsAxis-tickLabel tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsAxis-label': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsAxis-label tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsAxis-line': {
+                        stroke: 'var(--border-default)',
+                    },
+                    '& .MuiChartsAxis-tick': {
+                        stroke: 'var(--border-default)',
+                    },
+                    '& tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                },
+            },
+        },
+        MuiChartsLegend: {
+            styleOverrides: {
+                root: {
+                    '& .MuiChartsLegend-label': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& .MuiChartsLegend-label tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                    '& tspan': {
+                        fill: 'var(--text-primary)',
+                    },
+                },
+            },
+        },
+        MuiChartsTooltip: {
+            styleOverrides: {
+                root: {
+                    '& .MuiChartsTooltip-table': {
+                        color: 'var(--text-primary)',
+                    },
+                },
+            },
+        },
+    },
 });
 
 export function StatsGridPageOne({
@@ -57,12 +110,21 @@ export function StatsGridPageOne({
     otherData: GetOtherDataForGridPageOneResult;
 }) {
     const isMobile = useMediaQuery("(max-width:768px)");
+
+    // Filter out invalid data (NaN values) and ensure valid dataset
+    const validTradingData = tradingData
+        .filter((item) => !isNaN(item.capital) && isFinite(item.capital))
+        .map((item) => ({
+            date: item.date,
+            capital: item.capital || 0,
+        }));
+
     return (
         <ThemeProvider theme={theme}>
             <div className="grid grid-rows-10 md:grid-rows-4 grid-cols-1 md:grid-cols-4 gap-4 max-md:py-4 md:p-4 md:h-[78vh] 2xl:h-[80vh] bg-transparent rounded-xl w-full">
-                <div className="max-md:h-[500px] col-span-1 md:col-span-3 row-span-3 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Summary:</p>
+                <div className="max-md:h-[500px] col-span-1 md:col-span-3 row-span-3 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Summary:</p>
                     </div>
                     {/* Box to disable interactions with chart on mobile devices */}
                     <Box
@@ -85,7 +147,7 @@ export function StatsGridPageOne({
                                 : {},
                         }}>
                         <LineChart
-                            dataset={tradingData ?? []}
+                            dataset={validTradingData}
                             xAxis={[
                                 {
                                     id: "Date",
@@ -130,9 +192,9 @@ export function StatsGridPageOne({
                         />
                     </Box>
                 </div>
-                <div className="col-span-1 row-span-1 bg-white rounded-lg border border-gray-200 shadow-md flex flex-col items-center justify-start ">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Succesful positions / All positions:</p>
+                <div className="col-span-1 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border shadow-md flex flex-col items-center justify-start ">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Succesful positions / All positions:</p>
                     </div>
                     <Gauge
                         value={otherData.chartOne.succesfullPositions ?? 0}
@@ -143,9 +205,16 @@ export function StatsGridPageOne({
                             [`& .${gaugeClasses.valueText}`]: {
                                 fontSize: 16,
                                 transform: "translate(0px, -30px)",
+                                fill: "var(--text-primary)",
+                            },
+                            [`& .${gaugeClasses.valueText} tspan`]: {
+                                fill: "var(--text-primary)",
                             },
                             [`& .${gaugeClasses.valueArc}`]: {
                                 fill: "var(--customOrange)",
+                            },
+                            [`& .${gaugeClasses.referenceArc}`]: {
+                                fill: "var(--border-default)",
                             },
                         }}
                         text={({ value }) =>
@@ -155,9 +224,9 @@ export function StatsGridPageOne({
                         }
                     />
                 </div>
-                <div className="col-span-1 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Succesful Buy positions / All Buy positions:</p>
+                <div className="col-span-1 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Succesful Buy positions / All Buy positions:</p>
                     </div>
                     <Gauge
                         value={otherData.chartTwo.succesfullBuyPositions ?? 0}
@@ -168,9 +237,16 @@ export function StatsGridPageOne({
                             [`& .${gaugeClasses.valueText}`]: {
                                 fontSize: 16,
                                 transform: "translate(0px, -30px)",
+                                fill: "var(--text-primary)",
+                            },
+                            [`& .${gaugeClasses.valueText} tspan`]: {
+                                fill: "var(--text-primary)",
                             },
                             [`& .${gaugeClasses.valueArc}`]: {
                                 fill: "var(--customBlue)",
+                            },
+                            [`& .${gaugeClasses.referenceArc}`]: {
+                                fill: "var(--border-default)",
                             },
                         }}
                         text={({ value }) =>
@@ -181,9 +257,9 @@ export function StatsGridPageOne({
                     />
                 </div>
 
-                <div className="col-span-1 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start relative shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Succesful Sell positions / All Sell positions:</p>
+                <div className="col-span-1 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start relative shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Succesful Sell positions / All Sell positions:</p>
                     </div>
                     <Gauge
                         value={
@@ -196,9 +272,16 @@ export function StatsGridPageOne({
                             [`& .${gaugeClasses.valueText}`]: {
                                 fontSize: 16,
                                 transform: "translate(0px, -30px)",
+                                fill: "var(--text-primary)",
+                            },
+                            [`& .${gaugeClasses.valueText} tspan`]: {
+                                fill: "var(--text-primary)",
                             },
                             [`& .${gaugeClasses.valueArc}`]: {
                                 fill: "var(--customYellow)",
+                            },
+                            [`& .${gaugeClasses.referenceArc}`]: {
+                                fill: "var(--border-default)",
                             },
                         }}
                         text={({ value }) =>
@@ -208,9 +291,9 @@ export function StatsGridPageOne({
                         }
                     />
                 </div>
-                <div className="col-span-1 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Succesfull positions All / Avg. per month::</p>
+                <div className="col-span-1 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Succesfull positions All / Avg. per month::</p>
                     </div>
                     {/* Box to disable interactions with chart on mobile devices */}
                     <Box
@@ -265,9 +348,9 @@ export function StatsGridPageOne({
                         />
                     </Box>
                 </div>
-                <div className="col-span-1 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Lost positions All / Avg. per month:</p>
+                <div className="col-span-1 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Lost positions All / Avg. per month:</p>
                     </div>
                     {/* Box to disable interactions with chart on mobile devices */}
                     <Box
@@ -322,9 +405,9 @@ export function StatsGridPageOne({
                         />
                     </Box>
                 </div>
-                <div className="col-span-1 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Avarege time in position:</p>
+                <div className="col-span-1 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Avarege time in position:</p>
                     </div>
                     {/* Box to disable interactions with chart on mobile devices */}
                     <Box
@@ -378,9 +461,9 @@ export function StatsGridPageOne({
                         />
                     </Box>
                 </div>
-                <div className="col-span-1 row-span-1 bg-white rounded-lg border border-gray-200 flex flex-col items-center justify-start shadow-md">
-                    <div className="font-semibold border-[0.5px] border-gray-200 w-full p-2">
-                        <p>Max seq. of win / loss transactions</p>
+                <div className="col-span-1 row-span-1 bg-white dark:bg-bg-tertiary rounded-lg border border-gray-200 dark:border-border flex flex-col items-center justify-start shadow-md">
+                    <div className="font-semibold border-[0.5px] border-gray-200 dark:border-border w-full p-2">
+                        <p className="dark:text-text-primary">Max seq. of win / loss transactions</p>
                     </div>
                     {/* Box to disable interactions with chart on mobile devices */}
                     <Box

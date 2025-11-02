@@ -51,8 +51,8 @@ export default function StrategiesPage() {
             return (
                 <div className="flex flex-col h-full items-center justify-center space-y-4 px-8">
                     <div className="text-center space-y-2">
-                        <h2 className="text-2xl font-semibold">Complete Your Profile First</h2>
-                        <p className="text-gray-600 max-w-md">
+                        <h2 className="text-2xl font-semibold dark:text-text-primary">Complete Your Profile First</h2>
+                        <p className="text-gray-600 dark:text-text-secondary max-w-md">
                             To create and manage trading strategies, you need to complete your profile by adding your starting capital.
                         </p>
                     </div>
@@ -64,15 +64,15 @@ export default function StrategiesPage() {
                 </div>
             );
         }
-        return <div>Error loading strategies: {strategies.error}</div>;
+        return <div className="dark:text-text-primary">Error loading strategies: {strategies.error}</div>;
     }
 
     if (!isGetStrategiesSuccess(strategies)) {
-        return <div>Unexpected response format.</div>;
+        return <div className="dark:text-text-primary">Unexpected response format.</div>;
     }
     return (
         <div className="flex flex-col h-full">
-            <div className="px-2 md:px-8 pt-6 pb-0 border-b border-neutral-200 md:space-y-4 2xl:space-y-8">
+            <div className="px-2 md:px-8 pt-6 pb-0 border-b border-neutral-200 dark:border-border md:space-y-4 2xl:space-y-8">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1 md:gap-3">
                         <Image
@@ -81,7 +81,7 @@ export default function StrategiesPage() {
                             height={60}
                             alt="Logo"
                         />
-                        <h1 className="text-xl md:text-4xl">Your Strategies</h1>
+                        <h1 className="text-xl md:text-4xl dark:text-text-primary">Your Strategies</h1>
                     </div>
                     <AddStrategyDialog />
                 </div>

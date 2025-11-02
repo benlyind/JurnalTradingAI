@@ -16,6 +16,11 @@ export function helperFunctionSP500vsYourReturns(
         closeDt: new Date(t.closeDate),
     }));
 
+    // Return empty data if no closed trades exist
+    if (tradesWithDate.length === 0) {
+        return [[], [], []];
+    }
+
     const earliestCloseDate = tradesWithDate.reduce((earliest, trade) => {
         return trade.closeDt < earliest ? trade.closeDt : earliest;
     }, tradesWithDate[0].closeDt);

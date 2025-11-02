@@ -68,7 +68,7 @@ export default function Page() {
 
     if (closedTrades.length === 0 && openTrades.length === 0) {
         return (
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-500">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-500 dark:text-text-secondary">
                 No trades found - complete some trades to see history
             </div>
         );
@@ -81,7 +81,7 @@ export default function Page() {
                 openTrades.length > 0 ? (
                     <OpenTradesTable trades={openTrades} startCapital={startCapital} />
                 ) : (
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-500">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-500 dark:text-text-secondary">
                         No open trades found - complete some trades to see history
                     </div>
                 )
@@ -91,7 +91,7 @@ export default function Page() {
                 closedTrades.length > 0 ? (
                     <CloseTradesTable trades={closedTrades} startCapital={startCapital} total={total} />
                 ) : (
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-500">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-500 dark:text-text-secondary">
                         No closed trades found - complete some trades to see history
                     </div>
                 )

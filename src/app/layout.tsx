@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import ReduxProvider from "@/components/ReduxProvider";
 
-const mainFont = localFont({
-    src: "./fonts/main.woff2",
-    variable: "--main",
-    weight: "100 900",
+const manrope = Manrope({
+    subsets: ["latin"],
+    weight: ["300", "400", "500", "600", "700", "800"],
+    variable: "--font-manrope",
+    display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -21,8 +22,8 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
-            <body className={`${mainFont.className} antialiased`}>
+        <html lang="en" className="dark">
+            <body className={`${manrope.className} antialiased`}>
                 <ReduxProvider>
                     <ClerkProvider>{children}</ClerkProvider>
                 </ReduxProvider>

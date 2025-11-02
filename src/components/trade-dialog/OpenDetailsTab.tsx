@@ -75,7 +75,7 @@ export const OpenDetailsTab = ({
                                             {openDate ? (
                                                 format(openDate, "dd MMM yyyy")
                                             ) : (
-                                                <span>Pick a date</span>
+                                                <span className="dark:text-text-secondary">Pick a date</span>
                                             )}
                                         </Button>
                                     </PopoverTrigger>
@@ -106,14 +106,14 @@ export const OpenDetailsTab = ({
                         <Label htmlFor="open-time" className="mb-1">
                             Open time:
                         </Label>
-                        <span className="text-[.75rem] text-black/50">
+                        <span className="text-[.75rem] text-neutral-500 dark:text-text-secondary">
                             (default time)
                         </span>
                     </div>
                     <Input
                         type="time"
                         id="open-time"
-                        className="w-full max-md:text-[.75rem]"
+                        className="w-full"
                         {...register("openTime")}
                     />
                 </div>
@@ -131,7 +131,7 @@ export const OpenDetailsTab = ({
                             {errors.symbolName.message}
                         </span>
                     ) : (
-                        <span className="mb-1 text-[.75rem] text-black/50">
+                        <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                             (e.g. Bitcoin or BTC)
                         </span>
                     )}
@@ -183,7 +183,7 @@ export const OpenDetailsTab = ({
                                 {errors.instrumentName.message}
                             </span>
                         ) : (
-                            <span className="mb-1 text-[.75rem] text-black/50">
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                                 (e.g. Crypto or Forex)
                             </span>
                         )}
@@ -219,7 +219,7 @@ export const OpenDetailsTab = ({
                                 {errors.positionType.message}
                             </span>
                         ) : (
-                            <span className="mb-1 text-[.75rem] text-black/50">
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                                 (Click to change)
                             </span>
                         )}
@@ -259,13 +259,14 @@ export const OpenDetailsTab = ({
                                 {errors.deposit.message}
                             </span>
                         ) : (
-                            <span className="mb-1 text-[.75rem] text-black/50">
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                                 (Only num.)
                             </span>
                         )}
                     </div>
                     <Input
                         type="number"
+                        step="any"
                         id="deposit"
                         className="w-full max-md:text-[.75rem]"
                         {...register("deposit")}
@@ -281,7 +282,7 @@ export const OpenDetailsTab = ({
                                 {errors.entryPrice.message}
                             </span>
                         ) : (
-                            <span className="mb-1 text-[.75rem] text-black/50">
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                                 (Only num.)
                             </span>
                         )}
@@ -308,7 +309,7 @@ export const OpenDetailsTab = ({
                                 {errors.quantity.message}
                             </span>
                         ) : (
-                            <span className="mb-1 text-[.75rem] text-black/50">
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                                 (Only num.)
                             </span>
                         )}
@@ -331,13 +332,14 @@ export const OpenDetailsTab = ({
                                 {errors.totalCost.message}
                             </span>
                         ) : (
-                            <span className="mb-1 text-[.75rem] text-black/50">
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
                                 (Only num.)
                             </span>
                         )}
                     </div>
                     <Input
                         type="number"
+                        step="any"
                         id="totalCost"
                         className="w-full max-md:text-[.75rem]"
                         {...register("totalCost")}
@@ -353,7 +355,7 @@ export const OpenDetailsTab = ({
                 <textarea
                     id="notes"
                     rows={2}
-                    className="w-full outline-none rounded-md border border-zinc-200 px-3 py-1 resize-none text-[0.9rem]"
+                    className="w-full outline-none rounded-md border border-zinc-200 dark:border-border bg-transparent dark:bg-bg-tertiary px-3 py-1 resize-none text-base md:text-sm dark:text-text-primary dark:placeholder:text-text-secondary focus:ring-1 focus:ring-zinc-950 dark:focus:ring-zinc-300"
                     {...register("notes")}
                 />
             </div>

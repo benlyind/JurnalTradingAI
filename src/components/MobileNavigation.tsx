@@ -11,13 +11,13 @@ export default function MobileNavigation() {
     return (
         <div className="md:hidden">
             <div onClick={() => setIsOpen(true)}>
-                <span className="w-[25px] h-[2px] block my-[6px] bg-black"></span>
-                <span className="w-[25px] h-[2px] block my-[6px] bg-black"></span>
-                <span className="w-[25px] h-[2px] block my-[6px] bg-black"></span>
+                <span className="w-[25px] h-[2px] block my-[6px] bg-black dark:bg-text-primary"></span>
+                <span className="w-[25px] h-[2px] block my-[6px] bg-black dark:bg-text-primary"></span>
+                <span className="w-[25px] h-[2px] block my-[6px] bg-black dark:bg-text-primary"></span>
             </div>
             <div
                 className={`${!isOpen ? "hidden" : ""
-                    } absolute top-0 left-0 right-0 bg-white w-full z-50 h-full`}>
+                    } absolute top-0 left-0 right-0 bg-white dark:bg-bg-secondary w-full z-50 h-full`}>
                 <div className="flex justify-between p-[18px] items-center">
                     <div className="flex items-center gap-2">
                         <Image
@@ -26,55 +26,55 @@ export default function MobileNavigation() {
                             width={42}
                             height={42}
                         />
-                        <p className="font-semibold text-[1.5rem] ml-2">
+                        <p className="font-semibold text-[1.5rem] ml-2 dark:text-text-primary">
                             Journal
                         </p>
 
-                        <p className="font-semibold text-[1.5rem]">&</p>
+                        <p className="font-semibold text-[1.5rem] dark:text-text-primary">&</p>
                         <SiClaude size={24} className="text-[#da7756]" />
                     </div>
-                    <X onClick={() => setIsOpen(false)} />
+                    <X onClick={() => setIsOpen(false)} className="dark:text-text-primary" />
                 </div>
                 <div
                     className="flex gap-1 mobile-nav-link items-center"
                     onClick={() => setIsOpen(false)}>
                     <Link href="/private/calendar" className="w-full py-4">
-                        <p className="leading-none text-[1.5rem]">Calendar</p>
+                        <p className="leading-none text-[1.5rem] dark:text-text-primary">Calendar</p>
                     </Link>
                 </div>
                 <div
                     className="flex gap-1 mobile-nav-link items-center"
                     onClick={() => setIsOpen(false)}>
                     <Link href="/private/history" className="w-full py-4">
-                        <p className="leading-none text-[1.5rem]">History</p>
+                        <p className="leading-none text-[1.5rem] dark:text-text-primary">History</p>
                     </Link>
                 </div>
                 <div
                     className="flex gap-1 mobile-nav-link items-center"
                     onClick={() => setIsOpen(false)}>
                     <Link href="/private/statistics" className="w-full py-4">
-                        <p className="leading-none text-[1.5rem]">Statistics</p>
+                        <p className="leading-none text-[1.5rem] dark:text-text-primary">Statistics</p>
                     </Link>
                 </div>
                 <div
                     className="flex gap-1 mobile-nav-link items-center"
                     onClick={() => setIsOpen(false)}>
                     <Link href="/private/strategies" className="w-full py-4">
-                        <p className="leading-none text-[1.5rem]">Strategies</p>
+                        <p className="leading-none text-[1.5rem] dark:text-text-primary">Strategies</p>
                     </Link>
                 </div>
                 <div
                     className="flex gap-1 mobile-nav-link items-center"
                     onClick={() => setIsOpen(false)}>
                     <Link href="/private/tradeAI" className="w-full py-4">
-                        <p className="leading-none text-[1.5rem]">TradeAI</p>
+                        <p className="leading-none text-[1.5rem] dark:text-text-primary">TradeAI</p>
                     </Link>
                 </div>
                 <div
                     className="flex gap-1 mobile-nav-link items-center"
                     onClick={() => setIsOpen(false)}>
                     <Link href="/private/tokens" className="w-full py-4">
-                        <p className="leading-none text-[1.5rem]">Tokens</p>
+                        <p className="leading-none text-[1.5rem] dark:text-text-primary">Tokens</p>
                     </Link>
                 </div>
                 <div
@@ -83,7 +83,7 @@ export default function MobileNavigation() {
                     <Link
                         href="/private/reports-history"
                         className="w-full py-4">
-                        <p className="leading-none text-[1.5rem]">Archive</p>
+                        <p className="leading-none text-[1.5rem] dark:text-text-primary">Archive</p>
                     </Link>
                 </div>
             </div>

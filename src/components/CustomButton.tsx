@@ -20,13 +20,13 @@ export function CustomButton({
             className={`flex items-center shrink-0 px-2 md:px-4 py-2 rounded-md h-9 shadow-sm ${
                 isBlack
                     ? "button-shadow"
-                    : "bg-white border border-zinc-200 md:hover:text-zinc-900 md:hover:bg-zinc-100"
+                    : "bg-white dark:bg-bg-tertiary border border-zinc-200 dark:border-border md:hover:text-zinc-900 dark:md:hover:text-text-primary md:hover:bg-zinc-100 dark:md:hover:bg-bg-elevated"
             } rounded-lg ${
                 props.disabled ? "opacity-50 cursor-not-allowed" : ""
             }`}>
             <div
                 className={`text-sm ${
-                    isBlack ? "text-primary" : "text-[#4a4340]"
+                    isBlack ? "text-white font-semibold" : "text-[#4a4340] dark:text-text-primary"
                 }`}>
                 {children}
             </div>

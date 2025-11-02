@@ -3,22 +3,68 @@
 @tailwind utilities;
 
 :root {
-    --primary: #fbfaf9;
-    --darkPrimary: #e8e7e5;
-    --secondary: #f4f1ee;
-    --claude: #da7756;
-    --claudeBackground: rgba(218, 119, 86, 0.1);
-    --buy: #76b562;
-    --buyOpacity: rgba(118, 181, 98, 0.5);
-    --buyLight: rgba(118, 181, 98, 0.2);
-    --sell: #e96a5e;
-    --sellOpacity: rgba(233, 106, 94, 0.5);
-    --sellLight: rgba(233, 106, 94, 0.2);
-    --customBlue: #9999ff;
-    --customOrange: #e16540;
-    --customYellow: #fac666;
-    --shadow-color: rgba(30, 45, 82, 0.06);
-    --tertiary: #6e747c;
+    /* New Dark Theme Palette - User Specified */
+
+    /* Primary Accent Colors */
+    --accent-primary: #247fff;
+    --accent-primary-dark: #0b4eac;
+    --accent-primary-light: #579dff;
+    --accent-secondary: #ffab00;
+
+    /* Backgrounds */
+    --bg-primary: #1a1b23;
+    --bg-secondary: #1d1e25;
+    --bg-tertiary: #26272c;
+    --bg-elevated: #3b3c46;
+
+    /* Text Colors */
+    --text-primary: #f0f0f0;
+    --text-secondary: #b0b7c3;
+    --text-muted: #707077;
+    --text-inverse: #1a1b23;
+    --text-white: #fff;
+
+    /* Status/Trade Colors */
+    --success: #38cb89;
+    --error: #fd6e4e;
+    --warning: #ffab00;
+
+    /* Borders */
+    --border-default: #3b3c46;
+    --border-subtle: #26272c;
+
+    /* Opacity variants for trade colors */
+    --success-opacity: rgba(56, 203, 137, 0.5);
+    --success-light: rgba(56, 203, 137, 0.2);
+    --error-opacity: rgba(253, 110, 78, 0.5);
+    --error-light: rgba(253, 110, 78, 0.2);
+
+    /* Shadows for dark theme */
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --shadow-light: rgba(0, 0, 0, 0.1);
+
+    /* Stream/Flash effects */
+    --stream-flash-grey1: #FFFFFF66;
+    --stream-flash-grey2: #FFFFFF33;
+    --stream-flash-grey3: #FFFFFF0D;
+    --stream-flash-grey4: #FFFFFF00;
+
+    /* Backwards Compatibility - Map old variable names to new colors */
+    --primary: var(--bg-primary);
+    --darkPrimary: var(--bg-elevated);
+    --secondary: var(--bg-secondary);
+    --claude: var(--accent-secondary);
+    --claudeBackground: rgba(255, 171, 0, 0.1);
+    --buy: var(--success);
+    --buyOpacity: var(--success-opacity);
+    --buyLight: var(--success-light);
+    --sell: var(--error);
+    --sellOpacity: var(--error-opacity);
+    --sellLight: var(--error-light);
+    --customBlue: var(--accent-primary);
+    --customOrange: var(--accent-secondary);
+    --customYellow: var(--accent-secondary);
+    --tertiary: var(--text-muted);
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -29,9 +75,9 @@
 } */
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #3d3929;
-    /* color: #444444; */
+    font-family: Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
     font-size: 14px;
 }
 
@@ -45,9 +91,9 @@ p {
 
 .orange-background {
     background: linear-gradient(to right,
-            rgb(253, 90, 36),
-            rgb(253, 90, 36),
-            rgb(255, 183, 58));
+            var(--accent-secondary),
+            var(--accent-primary),
+            var(--accent-secondary));
     background-clip: text;
     color: transparent;
 }
@@ -55,11 +101,10 @@ p {
 mark {
     border-radius: 0.8em 0.3em;
     background: transparent;
-    /* background-color: rgb(225, 103, 65, 0.8); */
     background-image: linear-gradient(to right,
-            rgb(253, 90, 36, 0.6),
-            rgb(253, 90, 36, 0.8),
-            rgb(255, 183, 58, 0.6));
+            rgba(255, 171, 0, 0.4),
+            rgba(255, 171, 0, 0.6),
+            rgba(36, 127, 255, 0.4));
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     transform: translateY(120%);
@@ -85,9 +130,9 @@ mark::after {
 
 .gradient {
     background: linear-gradient(180deg,
-            rgba(49, 45, 43, 0.9) 0%,
-            rgba(32, 30, 29, 0.9) 100%);
-    background-color: black;
+            rgba(26, 27, 35, 0.95) 0%,
+            rgba(29, 30, 37, 0.95) 100%);
+    background-color: var(--bg-primary);
 }
 
 /* Review section */
@@ -101,13 +146,11 @@ mark::after {
     pointer-events: none;
     z-index: 9999;
     background: linear-gradient(to right,
-            rgba(255, 255, 255, 1) 15%,
-
-            rgba(255, 255, 255, 0.2) 25%,
-            rgba(255, 255, 255, 0) 50%,
-            rgba(255, 255, 255, 0.2) 75%,
-
-            rgba(255, 255, 255, 1) 85%);
+            rgba(26, 27, 35, 1) 15%,
+            rgba(26, 27, 35, 0.2) 25%,
+            rgba(26, 27, 35, 0) 50%,
+            rgba(26, 27, 35, 0.2) 75%,
+            rgba(26, 27, 35, 1) 85%);
 }
 
 .animate-slide-right {
@@ -144,34 +187,41 @@ mark::after {
 
 .button-shadow {
     cursor: pointer;
-    background-color: rgb(58, 53, 50);
-    box-shadow: rgba(45, 32, 17, 0.12) 0px 0.5px 0.5px 0px,
-        rgba(45, 32, 17, 0.24) 0px 1px 2px 0px,
-        rgba(45, 32, 17, 0.32) 0px 2px 4px 0px,
-        rgba(45, 32, 17, 0.4) 0px 6px 12px -3px,
-        rgb(0, 0, 0) 0px -0.2px 0px 0px inset;
+    background-color: var(--bg-elevated);
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 0.5px 0.5px 0px,
+        rgba(0, 0, 0, 0.3) 0px 1px 2px 0px,
+        rgba(0, 0, 0, 0.4) 0px 2px 4px 0px,
+        rgba(0, 0, 0, 0.5) 0px 6px 12px -3px,
+        rgba(0, 0, 0, 0.6) 0px -0.2px 0px 0px inset;
 }
 
 .button-shadow-white {
     cursor: pointer;
-    background-color: white;
-    box-shadow: 0 0 0 1px #efede8, 0 1px 2px #b2aa9e52, 0 3px 3px #d1cdc73d,
-        0 -2px #f0f0efb3 inset;
+    background-color: var(--bg-tertiary);
+    box-shadow: 0 0 0 1px var(--border-default),
+        0 1px 2px rgba(0, 0, 0, 0.2),
+        0 3px 3px rgba(0, 0, 0, 0.15),
+        0 -2px rgba(0, 0, 0, 0.1) inset;
 }
 
 @media (min-width: 768px) {
     .button-shadow:hover {
-        background-color: #4c4746;
-        box-shadow: 0 0.5px 0.5px #2d20111f, 0 1px 2px #2d20113d,
-            0 2px 4px #2d201152, 0 6px 12px -3px #2d201166, 0 -0.2px #000 inset;
+        background-color: var(--bg-tertiary);
+        box-shadow: 0 0.5px 0.5px rgba(0, 0, 0, 0.15),
+            0 1px 2px rgba(0, 0, 0, 0.25),
+            0 2px 4px rgba(0, 0, 0, 0.35),
+            0 6px 12px -3px rgba(0, 0, 0, 0.45),
+            0 -0.2px rgba(0, 0, 0, 0.5) inset;
     }
 
     .button-shadow-white:hover {
         cursor: pointer;
-        background-color: var(--primary);
-        box-shadow: 0 1px 1px #efede8, 0 1.50259px 3px #b2aa9e52,
-            0 4px 8px #d1cdc73d, 0 12px 24px -6px #f0f0efb3,
-            0 -2px #e0e0e0 inset;
+        background-color: var(--bg-elevated);
+        box-shadow: 0 1px 1px var(--border-default),
+            0 1.50259px 3px rgba(0, 0, 0, 0.2),
+            0 4px 8px rgba(0, 0, 0, 0.15),
+            0 12px 24px -6px rgba(0, 0, 0, 0.1),
+            0 -2px rgba(0, 0, 0, 0.15) inset;
     }
 }
 
@@ -179,10 +229,14 @@ mark::after {
 
 .switch-button {
     border-radius: 4px;
-    background: hsl(38, 22%, 94%);
-    box-shadow: 0 0 0 1px #70451a3d, 0 1px 2px #70451a0d, 2px 3px 5px #70451a29,
-        4px 6px 5px #70451a14, 8px 12px 8px #70451a14,
-        8px 0 0.5px #70451a33 inset, 10px 0 4px -6px #70451a33 inset;
+    background: var(--bg-tertiary);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3),
+        0 1px 2px rgba(0, 0, 0, 0.2),
+        2px 3px 5px rgba(0, 0, 0, 0.25),
+        4px 6px 5px rgba(0, 0, 0, 0.15),
+        8px 12px 8px rgba(0, 0, 0, 0.15),
+        8px 0 0.5px rgba(0, 0, 0, 0.2) inset,
+        10px 0 4px -6px rgba(0, 0, 0, 0.2) inset;
     width: 64px;
     height: 32px;
     cursor: pointer;
@@ -203,11 +257,11 @@ mark::after {
     transition: transform 0.45s cubic-bezier(0.6, 0.6, 0, 1),
         opacity 0.45s cubic-bezier(0.6, 0.6, 0, 1);
     background: linear-gradient(270deg,
-            #ebe7e0 0%,
-            #ebe7e0 49.89%,
-            #fbfaf9 53.59%),
-        #fbfaf9;
-    box-shadow: -1px 1px 1px #ffffff52 inset;
+            var(--bg-secondary) 0%,
+            var(--bg-secondary) 49.89%,
+            var(--bg-elevated) 53.59%),
+        var(--bg-elevated);
+    box-shadow: -1px 1px 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 .switch-button.active::before {
@@ -223,11 +277,11 @@ mark::after {
     transition: transform 0.45s cubic-bezier(0.6, 0.6, 0, 1),
         opacity 0.45s cubic-bezier(0.6, 0.6, 0, 1);
     background: linear-gradient(90deg,
-            #ebe7e0 0%,
-            #ebe7e0 49.89%,
-            #fbfaf9 53.59%),
-        #fbfaf9;
-    box-shadow: -1px 1px 1px #ffffff52 inset;
+            var(--bg-secondary) 0%,
+            var(--bg-secondary) 49.89%,
+            var(--bg-elevated) 53.59%),
+        var(--bg-elevated);
+    box-shadow: -1px 1px 1px rgba(255, 255, 255, 0.1) inset;
 }
 
 /* Loading Section */
@@ -291,7 +345,7 @@ mark::after {
 }
 
 .main-text {
-    @apply bg-gradient-to-br from-zinc-800 via-zinc-600 to-zinc-950 font-bold text-transparent bg-clip-text;
+    @apply bg-gradient-to-br from-blue-400 via-blue-300 to-blue-500 font-bold text-transparent bg-clip-text;
 }
 
 .flex-center {
@@ -303,7 +357,58 @@ mark::after {
 }
 
 .custom-button {
-    @apply px-2 md:px-4 py-2 rounded-md border border-zinc-200 md:hover:bg-neutral-100 shadow-sm;
+    @apply px-2 md:px-4 py-2 rounded-md border border-zinc-200 dark:border-border md:hover:bg-zinc-100 dark:md:hover:bg-bg-elevated shadow-sm dark:text-text-primary;
+}
+
+/* Time Input Dark Mode Styling */
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+input[type="time"]::-webkit-datetime-edit {
+    color: var(--text-primary);
+}
+
+input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+    color: var(--text-primary);
+}
+
+input[type="time"]::-webkit-datetime-edit-hour-field,
+input[type="time"]::-webkit-datetime-edit-minute-field,
+input[type="time"]::-webkit-datetime-edit-ampm-field {
+    color: var(--text-primary);
+}
+
+/* Custom Scrollbar Dark Mode Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Firefox scrollbar styling */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 @layer base {

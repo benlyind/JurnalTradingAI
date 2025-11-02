@@ -162,7 +162,7 @@ export default function GeneratedReport({
                         <div className="flex-">
                             <div className="min-h-[100px] h-[calc(100%-62px)] flex flex-col gap-2 items-center justify-center">
                                 <CustomLoading />
-                                <p className="text-center">
+                                <p className="text-center dark:text-text-primary">
                                     This part might take longer, since it uses
                                     advanced reasoning.
                                 </p>
@@ -171,7 +171,7 @@ export default function GeneratedReport({
                     ))}
             </div>
             <div className="w-full flex flex-col items-center justify-center mt-4 px-4 xl:px-0">
-                <div className="backdrop-blur-2xl rounded-2xl border border-gray-200 shadow-sm w-full max-w-3xl overflow-hidden absolute bottom-0 md:bottom-4 min-h-[120px] flex justify-between flex-col ">
+                <div className="backdrop-blur-2xl rounded-2xl border border-gray-200 dark:border-border shadow-sm w-full max-w-3xl overflow-hidden absolute bottom-0 md:bottom-4 min-h-[120px] flex justify-between flex-col ">
                     <AutoResizeTextarea
                         value={followUpQuestionInput}
                         onChange={(e) =>
@@ -188,9 +188,9 @@ export default function GeneratedReport({
                         </button>
                     )}
                     <div className="flex gap-2 items-center">
-                        <p className="p-3">
+                        <p className="p-3 dark:text-text-primary">
                             Claude{" "}
-                            <span className="text-zinc-500">3.7 sonnet</span>
+                            <span className="text-zinc-500 dark:text-text-secondary">3.7 sonnet</span>
                         </p>
                     </div>
                 </div>

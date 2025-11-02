@@ -73,7 +73,7 @@ export default function Page() {
         <div className="md:h-full">
             <div className="flex items-center justify-between pt-2 md:px-4">
                 <div className="flex items-center gap-4">
-                    <p className="max-md:text-[.7rem]">Details</p>
+                    <p className="max-md:text-[.7rem] dark:text-text-primary">Details</p>
 
                     <div
                         ref={buttonRef}
@@ -84,7 +84,7 @@ export default function Page() {
                                 : "switch-button"
                         }`}
                     />
-                    <p className="max-md:text-[.7rem]">Summary</p>
+                    <p className="max-md:text-[.7rem] dark:text-text-primary">Summary</p>
                 </div>
 
                 <AddCapitalDialog />

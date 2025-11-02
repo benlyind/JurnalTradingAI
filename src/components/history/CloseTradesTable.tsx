@@ -74,13 +74,13 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
     };
 
     if (!trades || trades.length === 0) {
-        return <div className="p-4 text-center text-zinc-500">No closed trades</div>;
+        return <div className="p-4 text-center text-zinc-500 dark:text-text-secondary">No closed trades</div>;
     }
 
     return (
         <div className="flex flex-col md:h-full mt-2">
             {/* Grid Header */}
-            <div className="grid grid-cols-5 md:grid-cols-40 gap-1 p-2 items-center border-b bg-muted/50 font-medium text-sm sticky top-0 bg-white z-20">
+            <div className="grid grid-cols-5 md:grid-cols-40 gap-1 p-2 items-center border-b bg-muted/50 font-medium text-sm sticky top-0 bg-white dark:bg-bg-secondary z-20 dark:text-text-primary">
                 <div className="col-span-1 md:col-span-2 text-left">Symbol</div>
                 <div className="hidden md:block md:col-span-2 text-center">Instrument</div>
                 <div className="hidden md:block md:col-span-2 text-center">Type</div>
@@ -92,7 +92,7 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
                 <div className="hidden md:block md:col-span-2 text-center">Quantity</div>
                 <div className="hidden md:block md:col-span-3 text-center">
                     Deposit{" "}
-                    <p className="text-[.75rem]">(% of capital)</p>
+                    <p className="text-[.75rem] dark:text-text-secondary">(% of capital)</p>
                 </div>
                 <div className="col-span-1 md:col-span-2 text-center">Result</div>
                 <div className="hidden md:block md:col-span-2 text-center">Cost</div>
@@ -131,7 +131,7 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
                         </div>
 
                         {/* Open Date */}
-                        <div className="hidden md:block md:col-span-4 text-center text-neutral-500">
+                        <div className="hidden md:block md:col-span-4 text-center text-neutral-500 dark:text-text-primary">
                             <div className="flex gap-1 items-center justify-center">
                                 <PiCalendarDotsThin className="max-md:hidden" />
                                 <span className="text-sm">
@@ -145,7 +145,7 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
                         </div>
 
                         {/* Open Time */}
-                        <div className="hidden md:block md:col-span-2 text-center text-neutral-500">
+                        <div className="hidden md:block md:col-span-2 text-center text-neutral-500 dark:text-text-primary">
                             <div className="flex gap-1 items-center justify-center">
                                 {isInMorningRange(trade.openTime) ? (
                                     <Sun className="h-3 w-3" />
@@ -157,7 +157,7 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
                         </div>
 
                         {/* Close Date */}
-                        <div className="col-span-1 md:col-span-4 text-center text-neutral-500">
+                        <div className="col-span-1 md:col-span-4 text-center text-neutral-500 dark:text-text-primary">
                             <div className="flex gap-1 items-center justify-center">
                                 <PiCalendarDotsThin className="max-md:hidden" />
                                 <span className="text-sm">
@@ -171,7 +171,7 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
                         </div>
 
                         {/* Close Time */}
-                        <div className="hidden md:block md:col-span-2 text-center text-neutral-500">
+                        <div className="hidden md:block md:col-span-2 text-center text-neutral-500 dark:text-text-primary">
                             <div className="flex gap-1 items-center justify-center">
                                 {isInMorningRange(trade.closeTime) ? (
                                     <Sun className="h-3 w-3" />
@@ -184,22 +184,22 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
 
                         {/* Price */}
                         <div className="hidden md:block md:col-span-4 text-center text-sm flex flex-col gap-1">
-                            <span className="text-neutral-500">{trade.entryPrice}</span>
-                            <span className="">→ {trade.sellPrice}</span>
+                            <span className="text-neutral-500 dark:text-text-primary">{trade.entryPrice}</span>
+                            <span className="dark:text-text-primary">→ {trade.sellPrice}</span>
                         </div>
 
                         {/* Quantity */}
-                        <div className="hidden md:block md:col-span-2 text-center text-sm truncate">
+                        <div className="hidden md:block md:col-span-2 text-center text-sm truncate dark:text-text-primary">
                             {trade.quantity}
                         </div>
 
                         {/* Deposit */}
                         <div className="hidden md:block md:col-span-3">
                             <div className="flex flex-col gap-1 text-center">
-                                <span className="text-sm font-medium">
+                                <span className="text-sm font-medium dark:text-text-primary">
                                     {Number(trade.deposit).toLocaleString("de-DE")}
                                 </span>
-                                <span className="text-sm text-neutral-400">
+                                <span className="text-sm text-neutral-400 dark:text-text-secondary">
                                     ({startCapital && +startCapital !== 0
                                         ? `${Math.round((Number(trade.deposit) / Number(startCapital)) * 100)}%`
                                         : "no capital"})
@@ -222,7 +222,7 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
                         </div>
 
                         {/* Cost */}
-                        <div className="hidden md:block md:col-span-2 text-center text-xs">
+                        <div className="hidden md:block md:col-span-2 text-center text-xs dark:text-text-primary">
                             {trade.totalCost}
                         </div>
 
@@ -289,8 +289,8 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
             </div>
 
             {/* Grid Footer */}
-            <div className="sticky bottom-0 right-0 left-0 bg-white w-full border-t p-4 mt-auto">
-                <div className="flex justify-between text-lg font-medium">
+            <div className="sticky bottom-0 right-0 left-0 bg-white dark:bg-bg-secondary w-full border-t dark:border-border p-4 mt-auto">
+                <div className="flex justify-between text-lg font-medium dark:text-text-primary">
                     <span>Total</span>
                     <span>{total.toLocaleString("de-DE")}</span>
                 </div>

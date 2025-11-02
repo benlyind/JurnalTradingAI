@@ -39,8 +39,8 @@ const SlidingTabs: React.FC = () => {
                     ref={rulesRef}
                     onClick={() => dispatch(setActiveTab("rules"))}
                     className={`py-3 flex gap-2 transition-colors duration-300 ${activeTab === "rules"
-                        ? "text-black"
-                        : "text-neutral-500 hover:text-black"
+                        ? "text-black dark:text-text-primary"
+                        : "text-neutral-500 dark:text-text-secondary hover:text-black dark:hover:text-text-primary"
                         }`}>
                     <ListTodo />
                     View rules
@@ -49,15 +49,15 @@ const SlidingTabs: React.FC = () => {
                     ref={historyRef}
                     onClick={() => dispatch(setActiveTab("history"))}
                     className={`py-3 flex gap-2 transition-colors duration-300 ${activeTab === "history"
-                        ? "text-black"
-                        : "text-neutral-500 hover:text-black"
+                        ? "text-black dark:text-text-primary"
+                        : "text-neutral-500 dark:text-text-secondary hover:text-black dark:hover:text-text-primary"
                         }`}>
                     <GalleryVerticalEnd />
                     View history
                 </button>
 
                 <div
-                    className="absolute bottom-0 h-0.5 bg-black transition-all duration-300 ease-in-out"
+                    className="absolute bottom-0 h-0.5 bg-black dark:bg-text-primary transition-all duration-300 ease-in-out"
                     style={{
                         left: `${underlineStyle.left}px`,
                         width: `${underlineStyle.width}px`,

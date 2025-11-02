@@ -48,18 +48,18 @@ export default function NewRuleForDialog({
                         onChange={(e) => setNewName(e.target.value)}
                         type="text"
                         placeholder="New rule"
-                        className="outline-none bg-transparent"
+                        className="outline-none bg-transparent dark:text-text-primary dark:placeholder:text-text-secondary"
                         autoFocus
                     />
                     <div className="flex items-center gap-2">
                         {newName.length > 0 ? (
                             <X
                                 onClick={() => setNewName("")}
-                                className="cursor-pointer"
+                                className="cursor-pointer dark:text-text-primary"
                                 size={16}
                             />
                         ) : (
-                            <X className="opacity-0" size={16} />
+                            <X className="opacity-0 dark:text-text-primary" size={16} />
                         )}
                         <CustomButton
                             isBlack={false}
@@ -91,7 +91,7 @@ export default function NewRuleForDialog({
             </TableCell>
             <TableCell className="w-[10%] text-center">
                 <Trash2
-                    className="cursor-pointer"
+                    className="cursor-pointer dark:text-text-primary hover:text-sell dark:hover:text-sell"
                     onClick={handleDeleteRule}
                     size={18}
                 />

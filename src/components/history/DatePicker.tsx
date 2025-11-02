@@ -39,7 +39,7 @@ export function DatePickerWithRange({
                         variant={"outline"}
                         className={cn(
                             "w-full md:w-[200px] justify-start text-left font-normal",
-                            !date && "text-muted-foreground"
+                            !date && "text-muted-foreground dark:text-text-secondary"
                         )}>
                         <CalendarIcon />
                         {date?.from ? (
