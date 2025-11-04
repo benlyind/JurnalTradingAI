@@ -22,6 +22,7 @@ import {
     SelectValue,
 } from "../ui/select";
 import { useAutoCalcOpenFields } from "./hooks/useAutoCalcOpenFields";
+import { useRiskRewardCalculator } from "./hooks/useRiskRewardCalculator";
 
 const instrumentLabels = ["Crypto", "Forex", "Stock", "Index", "Commodity", "Bond", "ETF", "Option", "Other"];
 
@@ -45,8 +46,13 @@ export const OpenDetailsTab = ({
     // Auto-calculate the third field among entryPrice, quantity, totalCost
     useAutoCalcOpenFields(form);
 
+    // Auto-calculate Risk/Reward ratio from entry, SL, TP
+    useRiskRewardCalculator(form);
+
+    const riskRewardRatio = form.watch("riskRewardRatio");
+
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 pb-20 md:pb-24">
             {/* Date and Time Section */}
             <div className="mb-2 flex gap-4">
                 <div className="flex flex-col flex-1 gap-1">
@@ -251,8 +257,8 @@ export const OpenDetailsTab = ({
 
                 <div className="mb-2 flex flex-col flex-1 gap-1">
                     <div className="flex items-center justify-between">
-                        <Label htmlFor="entryPrice" className="mb-1">
-                            Deposit:
+                        <Label htmlFor="deposit" className="mb-1">
+                            Amount (Capital):
                         </Label>
                         {errors.deposit ? (
                             <span className="mb-1 text-[.75rem] text-red-500">
@@ -260,7 +266,7 @@ export const OpenDetailsTab = ({
                             </span>
                         ) : (
                             <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
-                                (Only num.)
+                                (Capital to use)
                             </span>
                         )}
                     </div>
@@ -268,6 +274,7 @@ export const OpenDetailsTab = ({
                         type="number"
                         step="any"
                         id="deposit"
+                        placeholder="e.g., 1000"
                         className="w-full max-md:text-[.75rem]"
                         {...register("deposit")}
                     />
@@ -297,7 +304,79 @@ export const OpenDetailsTab = ({
                 </div>
             </div>
 
-            {/* Quantity and Total cost Section */}
+            {/* Risk Management Section - Stop Loss & Take Profit */}
+            <div className="flex gap-2">
+                <div className="mb-2 flex flex-col flex-1 gap-1">
+                    <div className="flex items-center justify-between">
+                        <Label htmlFor="stopLoss" className="mb-1">
+                            Stop Loss:
+                        </Label>
+                        {errors.stopLoss ? (
+                            <span className="mb-1 text-[.75rem] text-red-500">
+                                {errors.stopLoss.message}
+                            </span>
+                        ) : (
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
+                                (Optional)
+                            </span>
+                        )}
+                    </div>
+                    <Input
+                        type="number"
+                        id="stopLoss"
+                        step="any"
+                        placeholder="Enter SL price"
+                        className="w-full max-md:text-[.75rem]"
+                        {...register("stopLoss")}
+                    />
+                </div>
+                <div className="mb-2 flex flex-col flex-1 gap-1">
+                    <div className="flex items-center justify-between">
+                        <Label htmlFor="takeProfit" className="mb-1">
+                            Take Profit:
+                        </Label>
+                        {errors.takeProfit ? (
+                            <span className="mb-1 text-[.75rem] text-red-500">
+                                {errors.takeProfit.message}
+                            </span>
+                        ) : (
+                            <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
+                                (Optional)
+                            </span>
+                        )}
+                    </div>
+                    <Input
+                        type="number"
+                        id="takeProfit"
+                        step="any"
+                        placeholder="Enter TP price"
+                        className="w-full max-md:text-[.75rem]"
+                        {...register("takeProfit")}
+                    />
+                </div>
+            </div>
+
+            {/* Risk/Reward Ratio Display */}
+            {riskRewardRatio && (
+                <div className="mb-2 flex flex-col gap-1">
+                    <Label className="mb-1">Risk/Reward Ratio:</Label>
+                    <div className={`h-[40px] rounded-md flex items-center px-3 ${
+                        riskRewardRatio.includes("Invalid")
+                            ? "bg-red-100 dark:bg-red-900/20 border border-red-300 dark:border-red-700"
+                            : "bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-700"
+                    }`}>
+                        <p className={`font-semibold ${
+                            riskRewardRatio.includes("Invalid")
+                                ? "text-red-700 dark:text-red-300"
+                                : "text-green-700 dark:text-green-300"
+                        }`}>
+                            {riskRewardRatio}
+                        </p>
+                    </div>
+                </div>
+            )}
+
+            {/* Quantity and Entry Fee Section */}
             <div className="flex gap-2">
                 <div className="mb-2 flex flex-col flex-1 gap-1">
                     <div className="flex items-center justify-between">
@@ -310,7 +389,7 @@ export const OpenDetailsTab = ({
                             </span>
                         ) : (
                             <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
-                                (Only num.)
+                                (Auto-calculated)
                             </span>
                         )}
                     </div>
@@ -318,33 +397,55 @@ export const OpenDetailsTab = ({
                         type="number"
                         id="quantity"
                         step="any"
+                        placeholder="Will be calculated automatically"
                         className="w-full max-md:text-[.75rem]"
                         {...register("quantity")}
                     />
                 </div>
                 <div className="mb-2 flex flex-col flex-1 gap-1">
                     <div className="flex items-center justify-between">
-                        <Label htmlFor="totalCost" className="mb-1">
-                            Total cost:
+                        <Label htmlFor="entryFee" className="mb-1">
+                            Entry Fee:
                         </Label>
-                        {errors.totalCost ? (
+                        {errors.entryFee ? (
                             <span className="mb-1 text-[.75rem] text-red-500">
-                                {errors.totalCost.message}
+                                {errors.entryFee.message}
                             </span>
                         ) : (
                             <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
-                                (Only num.)
+                                (Optional)
                             </span>
                         )}
                     </div>
                     <Input
                         type="number"
+                        id="entryFee"
                         step="any"
-                        id="totalCost"
+                        placeholder="e.g., 0.35"
                         className="w-full max-md:text-[.75rem]"
-                        {...register("totalCost")}
+                        {...register("entryFee")}
                     />
                 </div>
+            </div>
+
+            {/* Total Entry Cost Section */}
+            <div className="mb-2 flex flex-col gap-1">
+                <div className="flex items-center justify-between">
+                    <Label htmlFor="totalCost" className="mb-1">
+                        Total Entry Cost (incl. fees):
+                    </Label>
+                    <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
+                        (Auto-calculated)
+                    </span>
+                </div>
+                <Input
+                    type="text"
+                    id="totalCost"
+                    disabled
+                    placeholder="Will be calculated automatically"
+                    className="w-full max-md:text-[.75rem] bg-gray-50 dark:bg-bg-secondary cursor-not-allowed"
+                    value={form.watch("totalCost") ? Number(form.watch("totalCost")).toFixed(2) : ""}
+                />
             </div>
 
             {/* Notes Section */}

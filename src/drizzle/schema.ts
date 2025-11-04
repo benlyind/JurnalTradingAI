@@ -40,6 +40,7 @@ export const TradeTable = pgTable(
         deposit: text("deposit").notNull(),
         result: text("result"),
         totalCost: text("totalCost"),
+        totalExitCost: text("totalExitCost"),
         quantity: text("quantity"),
         sellPrice: text("sellPrice"),
         quantitySold: text("quantitySold"),
@@ -51,6 +52,16 @@ export const TradeTable = pgTable(
         }),
         appliedOpenRules: jsonb("applied_open_rules").$type<Rule[]>(),
         appliedCloseRules: jsonb("applied_close_rules").$type<Rule[]>(),
+        // Risk Management Fields
+        stopLoss: text("stopLoss"),
+        takeProfit: text("takeProfit"),
+        exitReason: text("exitReason"), // "Hit SL" | "Hit TP" | "Manual" | "Trailing Stop"
+        riskPercentage: text("riskPercentage"),
+        riskRewardRatio: text("riskRewardRatio"),
+        positionSizeRecommended: text("positionSizeRecommended"),
+        // Fee Tracking Fields
+        entryFee: text("entryFee"),
+        exitFee: text("exitFee"),
     },
     (table) => ({
         userIdCloseDateIndex: index("userIdCloseDateIndex").on(

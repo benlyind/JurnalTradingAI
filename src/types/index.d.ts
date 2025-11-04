@@ -15,6 +15,7 @@ export type Trades = {
     symbolName: string;
     entryPrice?: string;
     totalCost?: string;
+    totalExitCost?: string;
     quantity?: string;
     sellPrice?: string;
     quantitySold?: string;
@@ -23,6 +24,16 @@ export type Trades = {
     strategyName?: string;
     appliedOpenRules?: Rule[] | null;
     appliedCloseRules?: Rule[] | null;
+    // Risk Management Fields
+    stopLoss?: string;
+    takeProfit?: string;
+    exitReason?: string;
+    riskPercentage?: string;
+    riskRewardRatio?: string;
+    positionSizeRecommended?: string;
+    // Fee Tracking Fields
+    entryFee?: string;
+    exitFee?: string;
 };
 
 export type SortByType =

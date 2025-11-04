@@ -157,7 +157,21 @@ export const OpenTradesTable = ({ trades, startCapital }: OpenTradesTableProps) 
 
                         {/* Cost */}
                         <div className="hidden md:block md:col-span-2 text-center text-sm dark:text-text-primary">
-                            {trade.totalCost}
+                            {(() => {
+                                // If totalCost exists, use it
+                                if (trade.totalCost) {
+                                    return Number(trade.totalCost).toFixed(2);
+                                }
+                                // Otherwise, calculate on-the-fly for old trades
+                                if (trade.entryPrice && trade.quantity) {
+                                    const calculated = (
+                                        Number(trade.entryPrice) * Number(trade.quantity) +
+                                        Number(trade.entryFee || 0)
+                                    );
+                                    return calculated.toFixed(2);
+                                }
+                                return "N/A";
+                            })()}
                         </div>
 
                         {/* Note */}

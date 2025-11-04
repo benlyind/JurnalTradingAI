@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, ChevronRight } from "lucide-react";
 import { Controller, UseFormReturn } from "react-hook-form";
 import { z } from "zod";
 
@@ -13,6 +13,7 @@ import { Button } from "../ui/button";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import { StarRating } from "../calendar/StarRating";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
 import { useAutoCalcCloseFields } from "./hooks/useAutoCalcCloseFields";
 
 interface CloseDetailsTabProps {
@@ -50,7 +51,57 @@ export const CloseDetailsTab = ({
     }, [quantityValue]);
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className="max-h-[70vh] 2xl:max-h-[100vh] md:overflow-y-auto pb-24 pr-1 flex flex-col gap-6">
+            {/* Entry Details (Reference) - Collapsible */}
+            <Collapsible defaultOpen={false}>
+                <CollapsibleTrigger className="flex items-center gap-1 text-xs text-neutral-600 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 transition-colors mb-2">
+                    <ChevronRight className="h-3 w-3 transition-transform duration-200 data-[state=open]:rotate-90" />
+                    Entry Details (Reference)
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                    <div className="mb-2 p-3 rounded-md bg-gray-50/50 dark:bg-bg-tertiary/30 border border-dashed border-gray-300 dark:border-border/50">
+                        <div className="grid grid-cols-2 gap-2">
+                    <div className="flex flex-col gap-1">
+                        <Label className="text-xs text-neutral-500 dark:text-neutral-400">Deposit:</Label>
+                        <Input
+                            type="text"
+                            disabled
+                            className="text-sm bg-white dark:bg-bg-tertiary cursor-not-allowed h-8"
+                            value={form.watch("deposit") || "N/A"}
+                        />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <Label className="text-xs text-neutral-500 dark:text-neutral-400">Entry Price:</Label>
+                        <Input
+                            type="text"
+                            disabled
+                            className="text-sm bg-white dark:bg-bg-tertiary cursor-not-allowed h-8"
+                            value={form.watch("entryPrice") || "N/A"}
+                        />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <Label className="text-xs text-neutral-500 dark:text-neutral-400">Quantity:</Label>
+                        <Input
+                            type="text"
+                            disabled
+                            className="text-sm bg-white dark:bg-bg-tertiary cursor-not-allowed h-8"
+                            value={form.watch("quantity") || "N/A"}
+                        />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <Label className="text-xs text-neutral-500 dark:text-neutral-400">Total Entry Cost:</Label>
+                        <Input
+                            type="text"
+                            disabled
+                            className="text-sm bg-white dark:bg-bg-tertiary cursor-not-allowed h-8"
+                            value={form.watch("totalCost") ? Number(form.watch("totalCost")).toFixed(2) : "N/A"}
+                        />
+                    </div>
+                </div>
+                    </div>
+                </CollapsibleContent>
+            </Collapsible>
+
             {/* Close Date and Time Section */}
             <div className="mb-2 flex gap-4">
                 <div className="flex flex-col flex-1 gap-1">
@@ -132,7 +183,7 @@ export const CloseDetailsTab = ({
                 </div>
             </div>
 
-            {/* Sell Price and Quantity Sold Section */}
+            {/* Sell Price and Exit Fee Section */}
             <div className="flex gap-2">
                 <div className="mb-2 flex flex-col flex-1 gap-1">
                     <div className="flex items-center justify-between">
@@ -159,30 +210,76 @@ export const CloseDetailsTab = ({
                 </div>
                 <div className="mb-2 flex flex-col flex-1 gap-1">
                     <div className="flex items-center justify-between">
-                        <Label htmlFor="quantitySold" className="mb-1">
-                            Quantity sold:
+                        <Label htmlFor="exitFee" className="mb-1">
+                            Exit Fee:
                         </Label>
-                        {errors.quantitySold ? (
+                        {errors.exitFee ? (
                             <span className="mb-1 text-[.75rem] text-red-500">
-                                {errors.quantitySold.message}
+                                {errors.exitFee.message}
                             </span>
                         ) : (
                             <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
-                                (coming soon)
+                                (Optional)
                             </span>
                         )}
                     </div>
                     <Input
                         type="number"
+                        id="exitFee"
                         step="any"
-                        id="quantitySold"
+                        placeholder="e.g., 3.36"
                         className="w-full max-md:text-[.75rem]"
-                        disabled
-                        readOnly
-                        value={quantityValue ?? ""}
-                        {...register("quantitySold")}
+                        {...register("exitFee")}
                     />
                 </div>
+            </div>
+
+            {/* Total Exit Revenue Section */}
+            <div className="mb-2 flex flex-col gap-1">
+                <div className="flex items-center justify-between">
+                    <Label htmlFor="totalExitCost" className="mb-1">
+                        Total Exit Revenue (minus fees):
+                    </Label>
+                    <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
+                        (Auto-calculated)
+                    </span>
+                </div>
+                <Input
+                    type="text"
+                    id="totalExitCost"
+                    disabled
+                    placeholder="Will be calculated automatically"
+                    className="w-full max-md:text-[.75rem] bg-gray-50 dark:bg-bg-secondary cursor-not-allowed"
+                    value={form.watch("totalExitCost") ? Number(form.watch("totalExitCost")).toFixed(2) : ""}
+                />
+            </div>
+
+            {/* Quantity Sold Section */}
+            <div className="mb-2 flex flex-col gap-1">
+                <div className="flex items-center justify-between">
+                    <Label htmlFor="quantitySold" className="mb-1">
+                        Quantity sold:
+                    </Label>
+                    {errors.quantitySold ? (
+                        <span className="mb-1 text-[.75rem] text-red-500">
+                            {errors.quantitySold.message}
+                        </span>
+                    ) : (
+                        <span className="mb-1 text-[.75rem] text-neutral-500 dark:text-neutral-400">
+                            (coming soon)
+                        </span>
+                    )}
+                </div>
+                <Input
+                    type="number"
+                    step="any"
+                    id="quantitySold"
+                    className="w-full max-md:text-[.75rem]"
+                    disabled
+                    readOnly
+                    value={quantityValue ?? ""}
+                    {...register("quantitySold")}
+                />
             </div>
 
             {/* Profit or Loss Section */}

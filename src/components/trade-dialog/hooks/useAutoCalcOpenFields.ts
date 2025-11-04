@@ -21,6 +21,8 @@ export function useAutoCalcOpenFields(form: UseFormReturn<FormType>) {
     const entryPrice = watch("entryPrice"); // string
     const quantity = watch("quantity"); // string
     const deposit = watch("deposit"); // string
+    const entryFee = watch("entryFee"); // string
+    const totalCost = watch("totalCost"); // string
 
     // Debounce timer reference
     const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -44,7 +46,7 @@ export function useAutoCalcOpenFields(form: UseFormReturn<FormType>) {
             const d = toNum(deposit);
 
             // Helper to conditionally set a field only if empty and changed
-            type NumericStringFields = "entryPrice" | "quantity" | "deposit";
+            type NumericStringFields = "entryPrice" | "quantity" | "deposit" | "totalCost";
             const setIfEmptyAndChanged = <K extends FieldPath<FormType> & NumericStringFields>(
                 name: K,
                 value: number,
@@ -74,6 +76,14 @@ export function useAutoCalcOpenFields(form: UseFormReturn<FormType>) {
                 if (e !== 0) setIfEmptyAndChanged("quantity", d / e, 6);
                 return;
             }
+
+            // Auto-calculate totalCost when entryPrice and quantity are present
+            // Formula: totalCost = (entryPrice × quantity) + entryFee
+            if (e != null && q != null && (totalCost == null || totalCost.trim() === "")) {
+                const fee = toNum(entryFee) || 0; // Default to 0 if entryFee is empty
+                const calculatedTotalCost = (e * q) + fee;
+                setIfEmptyAndChanged("totalCost", calculatedTotalCost, 2);
+            }
         }, 1000);
 
         return () => {
@@ -81,7 +91,7 @@ export function useAutoCalcOpenFields(form: UseFormReturn<FormType>) {
                 clearTimeout(debounceRef.current);
             }
         };
-    }, [entryPrice, quantity, deposit, setValue, watch]);
+    }, [entryPrice, quantity, deposit, entryFee, totalCost, setValue, watch]);
 }
 
 export default useAutoCalcOpenFields;

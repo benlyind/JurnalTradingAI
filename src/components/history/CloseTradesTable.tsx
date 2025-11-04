@@ -80,7 +80,7 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
     return (
         <div className="flex flex-col md:h-full mt-2">
             {/* Grid Header */}
-            <div className="grid grid-cols-5 md:grid-cols-40 gap-1 p-2 items-center border-b bg-muted/50 font-medium text-sm sticky top-0 bg-white dark:bg-bg-secondary z-20 dark:text-text-primary">
+            <div className="grid grid-cols-5 md:grid-cols-42 gap-1 p-2 items-center border-b bg-muted/50 font-medium text-sm sticky top-0 bg-white dark:bg-bg-secondary z-20 dark:text-text-primary">
                 <div className="col-span-1 md:col-span-2 text-left">Symbol</div>
                 <div className="hidden md:block md:col-span-2 text-center">Instrument</div>
                 <div className="hidden md:block md:col-span-2 text-center">Type</div>
@@ -95,7 +95,8 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
                     <p className="text-[.75rem] dark:text-text-secondary">(% of capital)</p>
                 </div>
                 <div className="col-span-1 md:col-span-2 text-center">Result</div>
-                <div className="hidden md:block md:col-span-2 text-center">Cost</div>
+                <div className="hidden md:block md:col-span-2 text-center">Entry Cost</div>
+                <div className="hidden md:block md:col-span-2 text-center">Exit Revenue</div>
                 <div className="hidden md:block md:col-span-2 text-center">Strategy</div>
                 <div className="hidden md:block md:col-span-4 text-center">Rating</div>
                 <div className="hidden md:block md:col-span-1 text-center">Note</div>
@@ -107,8 +108,8 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
             <div className="flex-1 overflow-auto">
                 {trades.map((trade) => (
                     <div
-                        key={trade.id}
-                        className="grid grid-cols-5 md:grid-cols-40 gap-1 p-2 border-b hover:bg-muted/30 transition-colors items-center"
+                        key="{trade.id}"
+                        className="grid grid-cols-5 md:grid-cols-42 gap-1 p-2 border-b hover:bg-muted/30 transition-colors items-center"
                     >
                         {/* Symbol */}
                         <div className="col-span-1 md:col-span-2 truncate">{trade.symbolName}</div>
@@ -221,9 +222,42 @@ export const CloseTradesTable = ({ trades, startCapital, total }: CloseTradesTab
                             </div>
                         </div>
 
-                        {/* Cost */}
+                        {/* Entry Cost */}
                         <div className="hidden md:block md:col-span-2 text-center text-xs dark:text-text-primary">
-                            {trade.totalCost}
+                            {(() => {
+                                // If totalCost exists, use it
+                                if (trade.totalCost) {
+                                    return Number(trade.totalCost).toFixed(2);
+                                }
+                                // Otherwise, calculate on-the-fly for old trades
+                                if (trade.entryPrice && trade.quantity) {
+                                    const calculated = (
+                                        Number(trade.entryPrice) * Number(trade.quantity) +
+                                        Number(trade.entryFee || 0)
+                                    );
+                                    return calculated.toFixed(2);
+                                }
+                                return "N/A";
+                            })()}
+                        </div>
+
+                        {/* Exit Revenue */}
+                        <div className="hidden md:block md:col-span-2 text-center text-xs dark:text-text-primary">
+                            {(() => {
+                                // If totalExitCost exists, use it
+                                if (trade.totalExitCost) {
+                                    return Number(trade.totalExitCost).toFixed(2);
+                                }
+                                // Otherwise, calculate on-the-fly for old trades
+                                if (trade.sellPrice && trade.quantitySold) {
+                                    const calculated = (
+                                        Number(trade.sellPrice) * Number(trade.quantitySold) -
+                                        Number(trade.exitFee || 0)
+                                    );
+                                    return calculated.toFixed(2);
+                                }
+                                return "N/A";
+                            })()}
                         </div>
 
                         {/* Strategy */}

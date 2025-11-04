@@ -50,6 +50,15 @@ export const newTradeFormSchema = z.object({
         }, {
             message: "Only positive numbers are allowed.",
         }),
+    totalExitCost: z
+        .string()
+        .optional()
+        .refine((val) => {
+            if (!val || val === "") return true;
+            return /^[0-9]+(\.[0-9]+)?$/.test(val);
+        }, {
+            message: "Only positive numbers are allowed.",
+        }),
     quantity: z
         .string()
         .optional()
@@ -83,6 +92,48 @@ export const newTradeFormSchema = z.object({
     strategyId: z.string().optional().nullable(),
     appliedOpenRules: z.array(ruleSchema).optional().default([]),
     appliedCloseRules: z.array(ruleSchema).optional().default([]),
+    // Risk Management Fields
+    stopLoss: z
+        .string()
+        .optional()
+        .refine((val) => {
+            if (!val || val === "") return true;
+            return /^[0-9]+(\.[0-9]+)?$/.test(val);
+        }, {
+            message: "Only positive numbers are allowed.",
+        }),
+    takeProfit: z
+        .string()
+        .optional()
+        .refine((val) => {
+            if (!val || val === "") return true;
+            return /^[0-9]+(\.[0-9]+)?$/.test(val);
+        }, {
+            message: "Only positive numbers are allowed.",
+        }),
+    exitReason: z.string().optional(),
+    riskPercentage: z.string().optional(),
+    riskRewardRatio: z.string().optional(),
+    positionSizeRecommended: z.string().optional(),
+    // Fee Tracking Fields
+    entryFee: z
+        .string()
+        .optional()
+        .refine((val) => {
+            if (!val || val === "") return true;
+            return /^[0-9]+(\.[0-9]+)?$/.test(val);
+        }, {
+            message: "Only positive numbers are allowed.",
+        }),
+    exitFee: z
+        .string()
+        .optional()
+        .refine((val) => {
+            if (!val || val === "") return true;
+            return /^[0-9]+(\.[0-9]+)?$/.test(val);
+        }, {
+            message: "Only positive numbers are allowed.",
+        }),
     notes: z.string().optional(),
     rating: z
         .number()
